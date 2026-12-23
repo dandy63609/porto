@@ -7,7 +7,7 @@ React + Vite, with animations from [React Bits](https://reactbits.dev). English 
 1. Double-click **Open admin.bat**. The first time it installs what it needs, which takes a few minutes.
 2. The admin page opens at http://localhost:5173/admin.
 3. Change what you want and press **Save** (or Ctrl+S). The website next to it refreshes by itself.
-4. Press **Publish** to send it to GitHub, once you've connected a repository (below).
+4. Press **Publish** to send it to GitHub.
 
 You need [Node.js](https://nodejs.org) 20.19 or newer. Without the .bat file: `npm install`, then `npm run admin`.
 
@@ -20,19 +20,16 @@ The admin page runs only on your computer. It is not part of the website that go
 
 ## Put it online
 
-Create an empty repository on GitHub, then in this folder:
+The code is at https://github.com/dandy63609/porto.
 
-    git remote add origin https://github.com/dandy63609/YOUR-REPO.git
-    git push -u origin main
-
-Then connect that repository in Vercel, Netlify or Cloudflare Pages:
+Connect that repository in Vercel, Netlify or Cloudflare Pages:
 
 | Setting | Value |
 | --- | --- |
 | Build command | `npm run build` |
 | Output folder | `dist` |
 
-After that, **Publish** in the admin page updates the live website.
+After that, **Publish** in the admin page updates the live website. It sends content and photos only. For design or code changes, use `git add`, `git commit` and `git push`.
 
 ## Where things are
 
