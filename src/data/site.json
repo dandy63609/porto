@@ -563,6 +563,80 @@
       }
     }
   ],
+  "hobbies": [
+    {
+      "id": "tennis",
+      "icon": "tennis",
+      "title": {
+        "en": "Tennis",
+        "id": "Tenis"
+      },
+      "note": {
+        "en": "",
+        "id": ""
+      }
+    },
+    {
+      "id": "chess",
+      "icon": "chess",
+      "title": {
+        "en": "Chess",
+        "id": "Catur"
+      },
+      "note": {
+        "en": "",
+        "id": ""
+      }
+    },
+    {
+      "id": "read",
+      "icon": "read",
+      "title": {
+        "en": "Reading",
+        "id": "Membaca"
+      },
+      "note": {
+        "en": "",
+        "id": ""
+      }
+    },
+    {
+      "id": "gym",
+      "icon": "gym",
+      "title": {
+        "en": "Gym",
+        "id": "Gym"
+      },
+      "note": {
+        "en": "",
+        "id": ""
+      }
+    },
+    {
+      "id": "mma",
+      "icon": "mma",
+      "title": {
+        "en": "Watching MMA",
+        "id": "Menonton MMA"
+      },
+      "note": {
+        "en": "",
+        "id": ""
+      }
+    },
+    {
+      "id": "movie",
+      "icon": "movie",
+      "title": {
+        "en": "Movies",
+        "id": "Film"
+      },
+      "note": {
+        "en": "",
+        "id": ""
+      }
+    }
+  ],
   "text": {
     "en": {
       "nav": {
@@ -715,7 +789,14 @@
       "ghTitle": "GitHub contributions",
       "ghCount": "contributions in the last year",
       "ghLess": "Less",
-      "ghMore": "More"
+      "ghMore": "More",
+      "hobbyLabel": "Free time",
+      "hobbyTitle": "When the laptop is closed.",
+      "playMouse": "Move your mouse here to play",
+      "playTouch": "Slide to play",
+      "rally": "Rally",
+      "best": "Best",
+      "courtLabel": "A tennis court with a rally going on. Use the arrow keys to play."
     },
     "id": {
       "nav": {
@@ -868,7 +949,14 @@
       "ghTitle": "Kontribusi GitHub",
       "ghCount": "kontribusi dalam setahun terakhir",
       "ghLess": "Sedikit",
-      "ghMore": "Banyak"
+      "ghMore": "Banyak",
+      "hobbyLabel": "Waktu luang",
+      "hobbyTitle": "Saat laptop ditutup.",
+      "playMouse": "Gerakkan mouse di sini untuk bermain",
+      "playTouch": "Geser untuk bermain",
+      "rally": "Reli",
+      "best": "Terbaik",
+      "courtLabel": "Lapangan tenis dengan reli yang sedang berjalan. Pakai tombol panah untuk bermain."
     }
   }
 }

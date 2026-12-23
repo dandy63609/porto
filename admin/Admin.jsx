@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { LuAward, LuCamera, LuCloudUpload, LuExternalLink, LuLayers, LuMilestone, LuType, LuUser } from 'react-icons/lu';
+import { LuAward, LuCamera, LuCloudUpload, LuExternalLink, LuHeart, LuLayers, LuMilestone, LuType, LuUser } from 'react-icons/lu';
 import { gitPublish, gitStatus, load, save } from './api.js';
 import { Both, Field, ListEditor, ManyImages, OneImage, Rows } from './fields.jsx';
 
@@ -97,6 +97,22 @@ const Certificates = ({ data, set, onError }) => (
   </ListEditor>
 );
 
+const DRAWINGS = [['tennis', 'Tennis court (playable, large)'], ['chess', 'Chess'], ['read', 'Book'], ['gym', 'Barbell'], ['mma', 'Octagon'], ['movie', 'Film clapper'], ['other', 'Simple circle']];
+
+const Hobbies = ({ data, set }) => (
+  <ListEditor list={data.hobbies} onChange={hobbies => set({ ...data, hobbies })} add="Add hobby" note="Shown on the About page."
+    blank={() => ({ id: newId(), icon: 'other', title: two(), note: two() })} title={h => h.title.en || h.title.id} detail={h => h.note.en || h.note.id}>
+    {(h, put) => (
+      <>
+        <Both label="Hobby" value={h.title} onChange={title => put({ ...h, title })} />
+        <Both label="Short note, optional" value={h.note} onChange={note => put({ ...h, note })} />
+        <div className="field"><label htmlFor="hobby-icon">Drawing</label>
+          <select id="hobby-icon" value={h.icon} onChange={e => put({ ...h, icon: e.target.value })}>{DRAWINGS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></div>
+      </>
+    )}
+  </ListEditor>
+);
+
 const About = ({ data, set }) => (
   <div className="form">
     <h2>Timeline</h2>
@@ -113,7 +129,7 @@ const About = ({ data, set }) => (
 // Every remaining text on the site, found automatically.
 const GROUPS = [
   ['Home', ['hello', 'see', 'strip', 'workLabel', 'workTitle', 'workIntro', 'all', 'actLabel', 'actTitle', 'actIntro', 'actAll', 'ghTitle', 'ghCount', 'toolsNote']],
-  ['About', ['bioLabel', 'bioRole', 'bio', 'storyLabel', 'storyTitle', 'teamLabel', 'teamTitle', 'team', 'factsLabel', 'factsTitle', 'closing']],
+  ['About', ['bioLabel', 'bioRole', 'bio', 'storyLabel', 'storyTitle', 'teamLabel', 'teamTitle', 'team', 'factsLabel', 'factsTitle', 'hobbyLabel', 'hobbyTitle', 'playMouse', 'playTouch', 'rally', 'best', 'closing']],
   ['Projects, activities and certificates', ['projectsTitle', 'search', 'none', 'actPage', 'certLabel', 'certIntro', 'types', 'noImage']],
   ['Stradio', ['labTitle', 'labIntro', 'labNote', 'stradioTitle', 'stradioIntro', 'tiles', 'pathTitle', 'path', 'mapTitle', 'mapCount', 'mapNote', 'lower', 'scenarios']]
 ];
@@ -196,7 +212,7 @@ function Publish({ dirty, onError }) {
 
 const PAGES = [
   ['projects', 'Projects', LuLayers, Projects], ['certificates', 'Certificates', LuAward, Certificates], ['activities', 'Activities', LuCamera, Activities],
-  ['profile', 'Profile and links', LuUser, Profile], ['about', 'Timeline', LuMilestone, About], ['texts', 'All other text', LuType, Texts], ['publish', 'Publish', LuCloudUpload, Publish]
+  ['profile', 'Profile and links', LuUser, Profile], ['about', 'Timeline', LuMilestone, About], ['hobbies', 'Hobbies', LuHeart, Hobbies], ['texts', 'All other text', LuType, Texts], ['publish', 'Publish', LuCloudUpload, Publish]
 ];
 
 export default function Admin() {

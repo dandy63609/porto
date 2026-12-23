@@ -9,6 +9,7 @@ import StepTrace, { useSteps } from './StepTrace.jsx';
 import StepLab from './StepLab.jsx';
 import StepMap from './StepMap.jsx';
 import GithubMap from './GithubMap.jsx';
+import Hobbies, { BouncingBall } from './Hobbies.jsx';
 import { Crumb, Gallery, Label, More, ProjectWindow, ToolDock, hello } from './parts.jsx';
 import { activities, photo, projects } from './content.js';
 
@@ -71,6 +72,7 @@ export function Home({ t }) {
       </section>
 
       <section className="line">
+        <BouncingBall />
         <div className="head flip">
           <p>{t.actIntro}</p>
           <div><Label>02 / {t.actLabel}</Label><h2>{t.actTitle}</h2></div>
@@ -88,6 +90,7 @@ export function Home({ t }) {
       </section>
 
       <section className="line center">
+        <BouncingBall />
         <GithubMap t={t} />
         <p className="quote">{t.statement}</p>
         <ToolDock />
@@ -126,6 +129,8 @@ export function About({ t }) {
         <Label>03 / {t.factsLabel}</Label><h2>{t.factsTitle}</h2>
         <dl className="facts">{t.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
+
+      <Hobbies t={t} />
 
       <section className="line center closing">
         <ScrollReveal baseOpacity={0.12} baseRotation={0} blurStrength={8} wordAnimationEnd="bottom 80%">{t.closing}</ScrollReveal>

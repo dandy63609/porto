@@ -36,6 +36,7 @@ The settings are in `wrangler.jsonc`. Build results are in the Cloudflare dashbo
 | Admin page | `admin/` |
 | Colors and layout | `src/styles.css` |
 | Step simulation and detectors | `src/steps.js` |
+| Tennis court and hobby drawings | `src/TennisCourt.jsx`, `src/Hobbies.jsx` |
 | Saved copy of the GitHub graph | `src/data/github.json` |
 
 The GitHub graph asks github-contributions-api.jogruber.de for today's numbers. If that fails, it shows the saved copy.

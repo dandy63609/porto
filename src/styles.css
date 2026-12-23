@@ -145,6 +145,48 @@ section { padding: 90px var(--side); }
 .weeks i { aspect-ratio: 1; border-radius: 22%; }
 .mail { color: #c4c4c4; } .mail:hover { color: #fff; }
 
+/* Hobbies: a playable tennis court and small line drawings. */
+.hobbies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 200px; gap: 14px; margin-top: 36px; }
+.hobby { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 20px; border-radius: 16px; background: var(--card); box-shadow: var(--lift); overflow: hidden; }
+.hobby h3 { font-size: 18px; } .hobby-note { font-size: 14px; line-height: 1.45; margin-top: 2px; }
+.hobby > svg { flex: 1; min-height: 0; width: 100%; margin-bottom: 10px; fill: none; stroke: #d6d6d6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hobby svg .faint { stroke: #4d4d4d; } .hobby svg g, .hobby svg .leaf { transform-box: view-box; }
+.hobby.tennis { grid-column: span 2; grid-row: span 2; }
+.court { position: absolute; inset: 0; width: 100%; height: calc(100% - 52px); touch-action: pan-y; cursor: crosshair; }
+.court:focus-visible { outline-offset: -3px; border-radius: 16px; }
+.score { position: absolute; right: 20px; bottom: 19px; display: flex; gap: 16px; font: 13px/1.6 var(--mono); } .score b { color: var(--ink); }
+.for-touch { display: none; } @media (hover: none) { .for-mouse { display: none; } .for-touch { display: inline; } }
+
+.knight svg { fill: #f4f4f4; stroke: none; }
+.hobby.seen .knight, .hobby:hover .knight { animation: knight 2.2s ease-in-out both; }
+@keyframes knight { 0%, 8% { transform: none; } 40% { transform: translate(0, -48px); } 66%, 78% { transform: translate(24px, -48px); } 100% { transform: none; } }
+.leaf { fill: #242424; transform-origin: 84px 50px; }
+.hobby.seen .leaf, .hobby:hover .leaf { animation: leaf 2s ease-in-out both; }
+@keyframes leaf { 0%, 100% { transform: none; } 48%, 56% { transform: scaleX(-1); } }
+.hobby.seen .bar, .hobby:hover .bar { animation: lift 1.7s ease-in-out both; }
+@keyframes lift { 0%, 100% { transform: none; } 40%, 58% { transform: translateY(-26px); } }
+.ring { stroke: #f4f4f4; stroke-dasharray: 1; }
+.hobby.seen .ring, .hobby:hover .ring { animation: ring 1.5s ease-in-out both; }
+@keyframes ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.clap { transform-origin: 46px 40px; }
+.hobby.seen .clap, .hobby:hover .clap { animation: clap .9s cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes clap { 0%, 100% { transform: none; } 55% { transform: rotate(-20deg); } 72% { transform: none; } 80% { transform: rotate(-3deg); } }
+
+/* The ball that bounces once along a line between sections. */
+section:has(> .bounce) { position: relative; }
+.bounce { position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none; opacity: 0; container-type: inline-size; }
+.bounce.go { animation: across 3s linear both; }
+.bounce i { position: absolute; left: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%; background: #f4f4f4; }
+.bounce.go i { animation: travel 3s linear both, hop 3s both; }
+@keyframes across { 0%, 100% { opacity: 0; } 8%, 88% { opacity: 1; } }
+@keyframes travel { to { left: calc(100% - 9px); } }
+@keyframes hop {
+  0% { translate: 0 -64px; animation-timing-function: cubic-bezier(.4, 0, 1, .6); } 14% { translate: 0 0; animation-timing-function: cubic-bezier(0, .4, .6, 1); }
+  28% { translate: 0 -44px; animation-timing-function: cubic-bezier(.4, 0, 1, .6); } 42% { translate: 0 0; animation-timing-function: cubic-bezier(0, .4, .6, 1); }
+  54% { translate: 0 -26px; animation-timing-function: cubic-bezier(.4, 0, 1, .6); } 66% { translate: 0 0; animation-timing-function: cubic-bezier(0, .4, .6, 1); }
+  75% { translate: 0 -12px; animation-timing-function: cubic-bezier(.4, 0, 1, .6); } 84%, 100% { translate: 0 0; }
+}
+
 footer { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 20px 20px; border-top: 1px solid var(--line); font-size: 13px; }
 .social { display: flex; gap: 2px; font-size: 17px; }
 .social > * { display: grid; place-items: center; width: 44px; height: 44px; color: #c4c4c4; }
@@ -196,6 +238,7 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 4px; p
 .sound { margin-left: auto; } .sound:hover { background: #fff; }
 
 @media (max-width: 860px) {
+  .hobbies { grid-template-columns: 1fr 1fr; } .hobby:last-child:nth-child(even) { grid-column: span 2; }
   .wins { grid-template-columns: 1fr 1fr; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .act { grid-template-columns: minmax(0, 1fr); }
@@ -203,6 +246,7 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 4px; p
   .sound { margin-left: 0; }
 }
 @media (max-width: 680px) {
+  .hobbies { grid-auto-rows: 164px; gap: 10px; } .hobby { padding: 14px 16px; } .hobby.tennis { grid-row: span 3; }
   section { padding-block: 64px; }
   header { padding: 0 10px; }
   .tools .burger { display: grid; }

@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 
 const run = promisify(execFile);
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'];
-const LISTS = ['projects', 'activities', 'certificates', 'story', 'facts'];
+const LISTS = ['projects', 'activities', 'certificates', 'story', 'facts', 'hobbies'];
 
 export default function admin() {
   let root;
@@ -29,7 +29,7 @@ export default function admin() {
     if (!data.links || !data.text?.en || !data.text?.id) throw new Error('Links or texts are missing.');
     const urls = [...Object.entries(data.links).filter(([k]) => k !== 'email').map(l => l[1]), ...data.projects.flatMap(p => [p.repo, p.site])];
     for (const url of urls) if (url && !/^https?:\/\//.test(url)) throw new Error(`This link should start with https:// — ${url}`);
-    for (const list of [data.projects, data.activities]) {
+    for (const list of [data.projects, data.activities, data.hobbies]) {
       const ids = list.map(x => x.id);
       if (ids.some(id => !/^[a-z0-9]+$/.test(id)) || new Set(ids).size !== ids.length) throw new Error('Two items share the same internal name.');
     }

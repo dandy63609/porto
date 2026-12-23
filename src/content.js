@@ -3,7 +3,7 @@
 import data from './data/site.json';
 
 export const photo = data.photo && `./media/${data.photo}`;
-export const { links, projects, activities, certificates } = data;
+export const { links, projects, activities, certificates, hobbies = [] } = data;
 
 // Missing translation? Show the other language instead of nothing.
 const pick = (value, lang) => value[lang] || value.en || value.id || '';
@@ -16,6 +16,7 @@ const build = lang => ({
     a.numbers.map(n => [pick(n.value, lang), pick(n.label, lang)])
   ]])),
   story: data.story.map(s => [s.year, pick(s.title, lang), pick(s.body, lang)]),
+  hobbyText: Object.fromEntries(hobbies.map(h => [h.id, [pick(h.title, lang), pick(h.note, lang)]])),
   facts: data.facts.map(f => [pick(f.label, lang), pick(f.value, lang)])
 });
 
