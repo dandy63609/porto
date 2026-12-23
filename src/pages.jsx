@@ -1,0 +1,201 @@
+import { useEffect, useState } from 'react';
+import { LuLayers, LuMessageCircle, LuSearch } from 'react-icons/lu';
+import BlurText from './reactbits/BlurText.jsx';
+import TiltedCard from './reactbits/TiltedCard.jsx';
+import LogoLoop from './reactbits/LogoLoop.jsx';
+import Magnet from './reactbits/Magnet.jsx';
+import ScrollReveal from './reactbits/ScrollReveal.jsx';
+import StepTrace, { useSteps } from './StepTrace.jsx';
+import StepLab from './StepLab.jsx';
+import StepMap from './StepMap.jsx';
+import GithubMap from './GithubMap.jsx';
+import { Crumb, Gallery, Label, More, ProjectWindow, ToolDock, hello } from './parts.jsx';
+import { activities, photo, projects } from './content.js';
+
+const Name = () => (
+  <div role="heading" aria-level="1"><BlurText className="name" text="Dandy Adya Deswara" delay={110} trigger="load" direction="bottom" distance={18} /></div>
+);
+
+const Portrait = ({ size }) => (
+  <TiltedCard
+    className="portrait" imageSrc={photo || undefined} altText="Dandy Adya Deswara" showTooltip={false}
+    containerWidth={`${size}px`} containerHeight={`${size}px`} imageWidth={`${size}px`} imageHeight={`${size}px`}
+    radius={16} rotateAmplitude={10} glare={0.35}
+  >
+    {!photo && <span className="monogram" style={{ fontSize: size * 0.56 }} aria-hidden="true">D</span>}
+  </TiltedCard>
+);
+
+const small = matchMedia('(max-width: 680px)').matches; // phones get a small portrait beside the name
+
+function Tile({ name, t }) {
+  const data = useSteps(name, false, true);
+  const meta = [`${data.hits.length} ${t.steps}`];
+  if (data.extra) meta.push(`${data.extra} ${t.falseSteps}`);
+  if (data.missed) meta.push(`${data.missed} ${t.missedSteps}`);
+  return (
+    <a className={`tile ${name}`} href={`#stradio-${name}`}>
+      <StepTrace data={data} height={170} label={t.chart} />
+      <h3>{t.tiles[name]}</h3>
+      <p>{meta.map(m => <span key={m}>{m}</span>)}</p>
+    </a>
+  );
+}
+
+export function Home({ t }) {
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-text">
+          <Name />
+          <p className="pitch"><span>{t.role}</span> {t.pitch}</p>
+        </div>
+        <Portrait size={small ? 96 : 242} />
+        <div className="pills">
+          <Magnet padding={30} magnetStrength={6}><a className="pill" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a></Magnet>
+          <Magnet padding={30} magnetStrength={6}><a className="pill" href="#projects"><LuLayers aria-hidden="true" />{t.see}</a></Magnet>
+        </div>
+      </section>
+
+      <div className="strip">
+        <LogoLoop logos={t.strip.map(s => ({ node: <span className="strip-item">{s}<i /></span>, title: s }))} speed={35} logoHeight={20} gap={36} ariaLabel={t.strip.join(', ')} />
+      </div>
+
+      <section>
+        <div className="head">
+          <div><Label>01 / {t.workLabel}</Label><h2>{t.workTitle}</h2></div>
+          <p>{t.workIntro}</p>
+        </div>
+        <div className="wins">{projects.slice(0, 3).map(p => <ProjectWindow key={p.id} project={p} t={t} />)}</div>
+        <More href="#projects">{t.all}</More>
+      </section>
+
+      <section className="line">
+        <div className="head flip">
+          <p>{t.actIntro}</p>
+          <div><Label>02 / {t.actLabel}</Label><h2>{t.actTitle}</h2></div>
+        </div>
+        <div className="panel tiles">
+          {activities.slice(0, 5).map(({ id, photos }) => (
+            <a key={id} className="tile shot" href={`#activities-${id}`}>
+              {photos[0] && <img src={`./media/${photos[0]}`} alt="" loading="lazy" />}
+              <h3>{t.acts[id][0]}</h3>
+              <p>{t.acts[id][1]}</p>
+            </a>
+          ))}
+        </div>
+        <More href="#activities">{t.actAll}</More>
+      </section>
+
+      <section className="line center">
+        <GithubMap t={t} />
+        <p className="quote">{t.statement}</p>
+        <ToolDock />
+        <p className="mono-note">{t.toolsNote}</p>
+      </section>
+    </>
+  );
+}
+
+export function About({ t }) {
+  return (
+    <>
+      <section className="bio">
+        <Crumb t={t} here={t.bioLabel} />
+        <div className="bio-head">
+          <Portrait size={small ? 84 : 104} />
+          <div><Name /><p className="pitch small">{t.bioRole[0]} <span>{t.bioRole[1]}</span></p></div>
+        </div>
+        {t.bio.map(p => <p key={p}>{p}</p>)}
+      </section>
+
+      <section className="line two">
+        <div>
+          <Label>01 / {t.storyLabel}</Label><h2>{t.storyTitle}</h2>
+          <div className="left"><More href="#activities">{t.actAll}</More></div>
+        </div>
+        <ol className="path">{t.story.map(([year, a, b]) => <li key={year + a}><h3>{a} <time>{year}</time></h3><p>{b}</p></li>)}</ol>
+      </section>
+
+      <section className="line two rev">
+        <div>{t.team.map(p => <p key={p}>{p}</p>)}</div>
+        <div className="right"><Label>02 / {t.teamLabel}</Label><h2>{t.teamTitle}</h2></div>
+      </section>
+
+      <section className="line">
+        <Label>03 / {t.factsLabel}</Label><h2>{t.factsTitle}</h2>
+        <dl className="facts">{t.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+
+      <section className="line center closing">
+        <ScrollReveal baseOpacity={0.12} baseRotation={0} blurStrength={8} wordAnimationEnd="bottom 80%">{t.closing}</ScrollReveal>
+        <a className="pill" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a>
+      </section>
+    </>
+  );
+}
+
+export function Projects({ t }) {
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLowerCase();
+  const found = projects.filter(p => [...t.items[p.id], ...p.tags].join(' ').toLowerCase().includes(q));
+  return (
+    <section className="page">
+      <Crumb t={t} here={t.nav.projects} />
+      <h1>{t.projectsTitle}</h1>
+      <p>{t.workIntro}</p>
+      <label className="search"><LuSearch aria-hidden="true" /><input id="project-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.search} aria-label={t.search} /></label>
+      <div className="wins">{found.map(p => <ProjectWindow key={p.id} project={p} t={t} />)}</div>
+      {!found.length && <p>{t.none}</p>}
+    </section>
+  );
+}
+
+export function Stradio({ t, first }) {
+  return (
+    <>
+    <section className="page">
+      <Crumb t={t} here="Stradio" />
+      <h1>{t.labTitle}</h1>
+      <p>{t.labIntro}</p>
+      <div className="panel lab-panel"><StepLab key={first} t={t} first={first} /></div>
+    </section>
+    <section className="line center"><StepMap t={t} /></section>
+    <section className="line">
+      <div className="head"><h2>{t.stradioTitle}</h2><p>{t.stradioIntro}</p></div>
+      <div className="panel tiles">{Object.keys(t.tiles).map(n => <Tile key={n} name={n} t={t} />)}</div>
+    </section>
+    <section className="line two">
+      <h2>{t.pathTitle}</h2>
+      <ol className="path">{t.path.map(([a, b]) => <li key={a}><h3>{a}</h3><p>{b}</p></li>)}</ol>
+    </section>
+    </>
+  );
+}
+
+export function Activities({ t, part }) {
+  useEffect(() => { document.getElementById(`act-${part}`)?.scrollIntoView(); }, [part]);
+  return (
+    <>
+      <section className="page">
+        <Crumb t={t} here={t.actPage} />
+        <h1>{t.actTitle}</h1>
+        <p>{t.actIntro}</p>
+      </section>
+      {activities.map(({ id, photos }) => {
+        const [title, when, body, numbers] = t.acts[id];
+        return (
+          <section key={id} id={`act-${id}`} className="line act">
+            <div className="act-text">
+              <Label>{when}</Label>
+              <h2>{title}</h2>
+              <p>{body}</p>
+              {numbers.length > 0 && <dl>{numbers.map(([n, what]) => <div key={what}><dd>{n}</dd><dt>{what}</dt></div>)}</dl>}
+            </div>
+            {photos.length > 0 && <Gallery names={photos} title={title} t={t} />}
+          </section>
+        );
+      })}
+    </>
+  );
+}

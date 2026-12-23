@@ -1,0 +1,896 @@
+{
+  "photo": "portrait.jpg",
+  "links": {
+    "github": "https://github.com/dandy63609",
+    "linkedin": "https://www.linkedin.com/in/dandyadya/",
+    "instagram": "https://www.instagram.com/dandyadya.des/",
+    "threads": "https://www.threads.com/@dandyadya.des",
+    "email": "dandy.adya2006@gmail.com"
+  },
+  "projects": [
+    {
+      "id": "stradio",
+      "title": {
+        "en": "Stradio",
+        "id": "Stradio"
+      },
+      "body": {
+        "en": "An Android app that reads the phone’s motion sensor and matches the music to your running pace.",
+        "id": "Aplikasi Android yang membaca sensor gerak ponsel dan menyesuaikan musik dengan tempo larimu."
+      },
+      "kind": {
+        "en": "Team project",
+        "id": "Proyek tim"
+      },
+      "tags": [
+        "Flutter",
+        "Android",
+        "Sensors",
+        "Audio"
+      ],
+      "repo": "https://github.com/dandy63609/stradio_app",
+      "site": "",
+      "page": "stradio"
+    },
+    {
+      "id": "collab",
+      "title": {
+        "en": "Collab",
+        "id": "Collab"
+      },
+      "body": {
+        "en": "Helps students find teammates by skills, interests, experience and free time, beyond their own friends.",
+        "id": "Membantu mahasiswa mencari rekan tim dari keahlian, minat, pengalaman, dan waktu luang."
+      },
+      "kind": {
+        "en": "Technopreneurship",
+        "id": "Technopreneurship"
+      },
+      "tags": [
+        "Research",
+        "Matching",
+        "Pitch deck"
+      ],
+      "repo": "",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "farm",
+      "title": {
+        "en": "Farm to Meal",
+        "id": "Farm to Meal"
+      },
+      "body": {
+        "en": "Farmers sell the whole harvest, because it becomes ready-made meals sold straight to the public.",
+        "id": "Petani menjual seluruh hasil panen, karena diolah menjadi makanan siap santap untuk masyarakat."
+      },
+      "kind": {
+        "en": "Team of four",
+        "id": "Tim empat orang"
+      },
+      "tags": [
+        "JavaScript",
+        "LLM",
+        "MVP"
+      ],
+      "repo": "",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "kos",
+      "title": {
+        "en": "Kos Review",
+        "id": "Kos Review"
+      },
+      "body": {
+        "en": "A brand that inspects boarding houses in Semarang the way an engineer would, not only by their photos.",
+        "id": "Brand yang memeriksa kos di Semarang seperti seorang insinyur, bukan hanya dari fotonya."
+      },
+      "kind": {
+        "en": "Digital Business",
+        "id": "Bisnis Digital"
+      },
+      "tags": [
+        "Brand",
+        "Content",
+        "Buildings"
+      ],
+      "repo": "",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "law",
+      "title": {
+        "en": "P2MW-LAW",
+        "id": "P2MW-LAW"
+      },
+      "body": {
+        "en": "The website for our competition entry. I design the screens in Google Stitch, then build them.",
+        "id": "Website untuk karya lomba kami. Saya merancang tampilannya di Google Stitch, lalu membangunnya."
+      },
+      "kind": {
+        "en": "Competition",
+        "id": "Lomba"
+      },
+      "tags": [
+        "Web",
+        "Google Stitch"
+      ],
+      "repo": "",
+      "site": "",
+      "page": ""
+    }
+  ],
+  "activities": [
+    {
+      "id": "digivathon",
+      "title": {
+        "en": "3rd place at DIGIVATHON",
+        "id": "Juara 3 DIGIVATHON"
+      },
+      "when": {
+        "en": "2023",
+        "id": "2023"
+      },
+      "body": {
+        "en": "A business plan competition for high school and university students, held by Universitas Pendidikan Indonesia. Our team won third place and Rp2,000,000. I drafted the first ideas, put them in one table so we could agree on a direction, and helped with metrics, risks and the go-to-market plan.",
+        "id": "Lomba rencana bisnis untuk pelajar dan mahasiswa dari Universitas Pendidikan Indonesia. Tim kami meraih juara tiga dan hadiah Rp2.000.000. Saya menyusun ide awal, membandingkannya dalam satu tabel agar tim sepakat, lalu membantu bagian metrik, risiko, dan strategi pemasaran."
+      },
+      "numbers": [
+        {
+          "value": {
+            "en": "3rd",
+            "id": "Juara 3"
+          },
+          "label": {
+            "en": "place",
+            "id": "rencana bisnis"
+          }
+        },
+        {
+          "value": {
+            "en": "Rp2M",
+            "id": "Rp2 jt"
+          },
+          "label": {
+            "en": "team prize",
+            "id": "hadiah tim"
+          }
+        }
+      ],
+      "photos": [
+        "digivathon-1.jpg",
+        "digivathon-2.jpg",
+        "digivathon-3.jpg",
+        "digivathon-4.jpg"
+      ]
+    },
+    {
+      "id": "niaga",
+      "title": {
+        "en": "Ningrat Niaga",
+        "id": "Ningrat Niaga"
+      },
+      "when": {
+        "en": "2023 to 2024",
+        "id": "2023 sampai 2024"
+      },
+      "body": {
+        "en": "School events never had enough budget, so I turned my council division from creative programs to entrepreneurship. We started Ningrat Niaga, a student platform that helps brands reach high school students and teaches selling along the way. It was named the most innovative of 12 divisions.",
+        "id": "Acara sekolah kami selalu kekurangan dana, jadi saya mengubah arah seksi bidang dari program kreatif ke kewirausahaan. Kami memulai Ningrat Niaga, platform pelajar yang menghubungkan brand dengan siswa SMA sekaligus mengajarkan cara berjualan. Seksi kami terpilih sebagai yang paling inovatif dari 12 seksi."
+      },
+      "numbers": [
+        {
+          "value": {
+            "en": "Rp20M",
+            "id": "Rp20 jt"
+          },
+          "label": {
+            "en": "revenue and sponsorship in a year",
+            "id": "pendapatan dan sponsor setahun"
+          }
+        },
+        {
+          "value": {
+            "en": "10",
+            "id": "10"
+          },
+          "label": {
+            "en": "events",
+            "id": "acara"
+          }
+        },
+        {
+          "value": {
+            "en": "1,200+",
+            "id": "1.200+"
+          },
+          "label": {
+            "en": "students reached",
+            "id": "siswa terjangkau"
+          }
+        }
+      ],
+      "photos": [
+        "niaga-2.jpg",
+        "niaga-1.jpg",
+        "niaga-3.jpg",
+        "niaga-4.jpg",
+        "niaga-5.jpg"
+      ]
+    },
+    {
+      "id": "kolaberaksi",
+      "title": {
+        "en": "KOLABERAKSI",
+        "id": "KOLABERAKSI"
+      },
+      "when": {
+        "en": "2023 to 2024",
+        "id": "2023 sampai 2024"
+      },
+      "body": {
+        "en": "A national program for healthy teens by Astra Honda Motor. As second secretary I kept the minutes and coordinated meetings between ambassadors, and helped run the “Say No To Bullying” webinar.",
+        "id": "Program nasional remaja sehat dari Astra Honda Motor. Sebagai sekretaris II, saya membuat notulensi, mengoordinasikan rapat antarduta, dan membantu webinar “Say No To Bullying”."
+      },
+      "numbers": [],
+      "photos": [
+        "kolaberaksi.jpg"
+      ]
+    },
+    {
+      "id": "osis",
+      "title": {
+        "en": "Two years in student council",
+        "id": "Dua tahun di OSIS"
+      },
+      "when": {
+        "en": "2022 to 2024",
+        "id": "2022 sampai 2024"
+      },
+      "body": {
+        "en": "I started in the national awareness section, training classes to take turns running the flag ceremony. In the second year I became coordinator of entrepreneurship, responsible for funding the council’s events.",
+        "id": "Saya mulai di seksi wawasan kebangsaan, melatih kelas-kelas menjadi petugas upacara secara bergantian. Di tahun kedua saya menjadi koordinator kewirausahaan yang bertanggung jawab atas pendanaan acara OSIS."
+      },
+      "numbers": [
+        {
+          "value": {
+            "en": "33",
+            "id": "33"
+          },
+          "label": {
+            "en": "classes trained",
+            "id": "kelas dilatih"
+          }
+        },
+        {
+          "value": {
+            "en": "4",
+            "id": "4"
+          },
+          "label": {
+            "en": "people in my division",
+            "id": "orang di seksi saya"
+          }
+        }
+      ],
+      "photos": [
+        "osis.jpg"
+      ]
+    },
+    {
+      "id": "english",
+      "title": {
+        "en": "A semester of English",
+        "id": "Satu semester bahasa Inggris"
+      },
+      "when": {
+        "en": "EF Grand Wisata",
+        "id": "EF Grand Wisata"
+      },
+      "body": {
+        "en": "One semester at English First. In May 2025 I scored C1 Advanced on the EF SET, strongest in reading.",
+        "id": "Satu semester di English First. Pada Mei 2025 saya meraih C1 Advanced di EF SET, dengan nilai tertinggi di membaca."
+      },
+      "numbers": [
+        {
+          "value": {
+            "en": "61",
+            "id": "61"
+          },
+          "label": {
+            "en": "out of 100 on EF SET",
+            "id": "dari 100 di EF SET"
+          }
+        }
+      ],
+      "photos": [
+        "english.jpg"
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "image": "cert-digivathon.jpg",
+      "type": "award",
+      "title": "3rd place, business plan competition",
+      "by": "DIGIVATHON, Universitas Pendidikan Indonesia",
+      "date": "2023-10"
+    },
+    {
+      "image": "cert-manifest.jpg",
+      "type": "award",
+      "title": "Semifinalist, business case competition",
+      "by": "MANIFEST, Institut Teknologi Sepuluh Nopember",
+      "date": "2024-11"
+    },
+    {
+      "image": "cert-bp2c.jpg",
+      "type": "award",
+      "title": "Top 24 semifinalist, national business plan",
+      "by": "Kejar Mimpi by CIMB Niaga",
+      "date": "2023-05"
+    },
+    {
+      "image": "cert-efset.jpg",
+      "type": "award",
+      "title": "English C1 Advanced, 61 out of 100",
+      "by": "EF SET",
+      "date": "2025-05"
+    },
+    {
+      "image": "",
+      "type": "lead",
+      "title": "McKinsey.org Forward Program",
+      "by": "McKinsey.org",
+      "date": "2026"
+    },
+    {
+      "image": "",
+      "type": "tech",
+      "title": "Action AI Startup University: AI Essentials",
+      "by": "Underdogs",
+      "date": "2026-05"
+    },
+    {
+      "image": "cert-snik.jpg",
+      "type": "tech",
+      "title": "National Seminar on Computer Science",
+      "by": "Universitas Negeri Semarang",
+      "date": "2025-10"
+    },
+    {
+      "image": "cert-wix.jpg",
+      "type": "tech",
+      "title": "Develop a Company Website with Wix",
+      "by": "Coursera Project Network",
+      "date": "2025-09"
+    },
+    {
+      "image": "cert-scratch.jpg",
+      "type": "tech",
+      "title": "Basic Game Development using Scratch",
+      "by": "Coursera Project Network",
+      "date": "2025-09"
+    },
+    {
+      "image": "cert-excel.jpg",
+      "type": "skill",
+      "title": "Getting Started with Microsoft Excel",
+      "by": "Coursera Project Network",
+      "date": "2025-09"
+    },
+    {
+      "image": "cert-mentimeter.jpg",
+      "type": "skill",
+      "title": "Engaging Presentations with Mentimeter",
+      "by": "Coursera Project Network",
+      "date": "2025-09"
+    },
+    {
+      "image": "cert-blueocean.jpg",
+      "type": "business",
+      "title": "Student Entrepreneurs Mini Course",
+      "by": "Blue Ocean Competition",
+      "date": "2025-05"
+    },
+    {
+      "image": "cert-qa.jpg",
+      "type": "tech",
+      "title": "Introduction to Software Quality Assurance",
+      "by": "Vocasia",
+      "date": "2024-11"
+    },
+    {
+      "image": "cert-blockchain.jpg",
+      "type": "tech",
+      "title": "Security of Blockchain and Cryptography",
+      "by": "JadiHacker",
+      "date": "2024-01"
+    },
+    {
+      "image": "cert-osis-cert.jpg",
+      "type": "lead",
+      "title": "Student council officer, 2023/2024",
+      "by": "OSIS SMAN 1 Cikarang Barat",
+      "date": "2024"
+    },
+    {
+      "image": "cert-webinar.jpg",
+      "type": "lead",
+      "title": "Committee, “Say No To Bullying” webinar",
+      "by": "KOLABERAKSI, Astra Honda Motor",
+      "date": "2023/2024"
+    },
+    {
+      "image": "cert-odt.jpg",
+      "type": "lead",
+      "title": "One Day Training, region 3",
+      "by": "Forum OSIS Jawa Barat",
+      "date": "2023-10"
+    },
+    {
+      "image": "cert-bsi.jpg",
+      "type": "business",
+      "title": "Opportunities in Creative Industry",
+      "by": "Universitas Bina Sarana Informatika",
+      "date": "2023-05"
+    },
+    {
+      "image": "cert-bp2c-course.jpg",
+      "type": "business",
+      "title": "Business plan course, Diamond class",
+      "by": "Kejar Mimpi by CIMB Niaga",
+      "date": "2023-05"
+    },
+    {
+      "image": "cert-bmc.jpg",
+      "type": "business",
+      "title": "Business Model Canvas seminar",
+      "by": "EBCC 4.0, Universitas Katolik Widya Mandala Surabaya",
+      "date": "2022-10"
+    },
+    {
+      "image": "cert-dcw-poster.jpg",
+      "type": "skill",
+      "title": "Poster design competition: cyber security",
+      "by": "Dignity Creative Week, UPI",
+      "date": "2022"
+    },
+    {
+      "image": "cert-dcw-class.jpg",
+      "type": "skill",
+      "title": "Design class: designing posters",
+      "by": "Dignity Creative Week, UPI",
+      "date": "2022-07"
+    },
+    {
+      "image": "cert-mun.jpg",
+      "type": "lead",
+      "title": "Model UN, delegate of Japan in UNICEF",
+      "by": "SGS Model United Nations Club",
+      "date": "2021-12"
+    }
+  ],
+  "story": [
+    {
+      "year": "2021",
+      "title": {
+        "en": "Model UN",
+        "id": "Model UN"
+      },
+      "body": {
+        "en": "Delegate of Japan in a UNICEF session.",
+        "id": "Delegasi Jepang dalam sidang UNICEF."
+      }
+    },
+    {
+      "year": "2022",
+      "title": {
+        "en": "Student council",
+        "id": "OSIS"
+      },
+      "body": {
+        "en": "Trained 33 classes to run the Monday flag ceremony.",
+        "id": "Melatih 33 kelas menjadi petugas upacara hari Senin."
+      }
+    },
+    {
+      "year": "2023",
+      "title": {
+        "en": "Entrepreneurship",
+        "id": "Kewirausahaan"
+      },
+      "body": {
+        "en": "Led the division, started Ningrat Niaga and took 3rd place at DIGIVATHON.",
+        "id": "Memimpin seksi bidang, memulai Ningrat Niaga, dan juara 3 DIGIVATHON."
+      }
+    },
+    {
+      "year": "2024",
+      "title": {
+        "en": "Business cases",
+        "id": "Kasus bisnis"
+      },
+      "body": {
+        "en": "Semifinalist at MANIFEST, Institut Teknologi Sepuluh Nopember.",
+        "id": "Semifinalis MANIFEST, Institut Teknologi Sepuluh Nopember."
+      }
+    },
+    {
+      "year": "2025",
+      "title": {
+        "en": "University",
+        "id": "Kuliah"
+      },
+      "body": {
+        "en": "Started Information Systems at UNNES. English at C1.",
+        "id": "Mulai Sistem Informasi di UNNES. Bahasa Inggris C1."
+      }
+    },
+    {
+      "year": "2026",
+      "title": {
+        "en": "Stradio",
+        "id": "Stradio"
+      },
+      "body": {
+        "en": "Building it with a team. Finished McKinsey Forward along the way.",
+        "id": "Membuatnya bersama tim, sambil menyelesaikan McKinsey Forward."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "label": {
+        "en": "Studying",
+        "id": "Studi"
+      },
+      "value": {
+        "en": "Information Systems, UNNES",
+        "id": "Sistem Informasi, UNNES"
+      }
+    },
+    {
+      "label": {
+        "en": "Languages",
+        "id": "Bahasa"
+      },
+      "value": {
+        "en": "Indonesian (native), English (C1)",
+        "id": "Indonesia (penutur asli), Inggris (C1)"
+      }
+    },
+    {
+      "label": {
+        "en": "Code",
+        "id": "Kode"
+      },
+      "value": {
+        "en": "Python, JavaScript, Node.js, HTML, CSS, C++, learning Flutter",
+        "id": "Python, JavaScript, Node.js, HTML, CSS, C++, sedang belajar Flutter"
+      }
+    },
+    {
+      "label": {
+        "en": "Also uses",
+        "id": "Alat lain"
+      },
+      "value": {
+        "en": "Canva, CapCut, Photoshop, Excel",
+        "id": "Canva, CapCut, Photoshop, Excel"
+      }
+    }
+  ],
+  "text": {
+    "en": {
+      "nav": {
+        "about": "About",
+        "projects": "Projects",
+        "activities": "Activities",
+        "certificates": "Certificates"
+      },
+      "home": "Home",
+      "menu": "Menu",
+      "switchTo": "Bahasa Indonesia",
+      "role": "Information systems student",
+      "pitch": "building Stradio, an app that matches music to your running pace.",
+      "hello": "Say hello",
+      "see": "See projects",
+      "strip": [
+        "Automation",
+        "Machine learning",
+        "Creative systems",
+        "Android apps",
+        "Business plans"
+      ],
+      "workLabel": "Selected work",
+      "workTitle": "Things I’m building",
+      "workIntro": "Team projects from university, a competition, and an app for runners.",
+      "all": "All projects",
+      "projectsTitle": "All projects",
+      "search": "Search projects",
+      "none": "No project matches that. Try “Flutter” or “web”.",
+      "stradioLabel": "Inside Stradio",
+      "stradioTitle": "Counting steps",
+      "stradioIntro": "Music can only follow your feet if every step is found. Here is what makes that hard.",
+      "tiles": {
+        "run": "A steady run is the easy case",
+        "swing": "A swinging phone is not a step",
+        "walk": "Walking barely leaves a mark",
+        "change": "Runners never hold one pace",
+        "jump": "A landing looks like extra steps"
+      },
+      "steps": "counted",
+      "falseSteps": "false",
+      "missedSteps": "missed",
+      "openLab": "Open the step lab",
+      "mapTitle": "Step map",
+      "mapCount": "steps in 12 seconds of",
+      "less": "Soft",
+      "more": "Hard",
+      "mapNote": "Simulated motion data. Taller, brighter columns are harder impacts.",
+      "lower": {
+        "run": "steady running",
+        "walk": "walking",
+        "change": "changing pace",
+        "jog": "slow jogging"
+      },
+      "statement": "I would rather get one thing accurate than ten things almost working.",
+      "toolsNote": "The languages and tools I know, plus Flutter and Dart, which I’m learning by building Stradio.",
+      "bioLabel": "Biography",
+      "bioRole": [
+        "Information systems student",
+        "at Universitas Negeri Semarang."
+      ],
+      "bio": [
+        "I’m interested in automation, machine learning and creative systems. Right now that means Stradio, and a few team projects around it.",
+        "I came to code from business. In high school I ran the student council’s entrepreneurship division, sold drinks at the school gate, and competed in business plan competitions."
+      ],
+      "storyLabel": "So far",
+      "storyTitle": "From selling at school to building apps.",
+      "pathTitle": "How a step becomes music",
+      "path": [
+        [
+          "Read the sensor",
+          "The phone reports its motion many times a second."
+        ],
+        [
+          "Remove gravity",
+          "What is left is only the runner’s movement."
+        ],
+        [
+          "Find the peak",
+          "Every foot strike is a short spike."
+        ],
+        [
+          "Check the valley",
+          "A small wobble doesn’t count."
+        ],
+        [
+          "Match the music",
+          "Steps per minute set the pace."
+        ]
+      ],
+      "teamLabel": "Working in teams",
+      "teamTitle": "I like the part before the code, too.",
+      "team": [
+        "For Collab we surveyed 20 students from four study programs to check the problem was real. For the farm project we compared four ideas and kept one, then cut it to three features.",
+        "It is slower at the start, but it tells us what to leave out."
+      ],
+      "factsLabel": "In short",
+      "factsTitle": "The rest of it.",
+      "closing": "Have a project that needs one more person?",
+      "labTitle": "Step lab",
+      "labIntro": "The plan is to compare four detectors across seven situations. Try all of them here.",
+      "situation": "What the runner is doing",
+      "scenarios": {
+        "stand": "Standing still",
+        "swing": "Swinging the phone",
+        "walk": "Walking",
+        "jog": "Slow jog",
+        "run": "Steady run",
+        "change": "Changing pace",
+        "jump": "Run, then jump"
+      },
+      "signal": "Signal",
+      "raw": "Raw magnitude",
+      "comp": "Gravity removed",
+      "detector": "Detector",
+      "fixed": "Fixed threshold",
+      "adaptive": "Adaptive + peak to valley",
+      "taken": "Steps taken",
+      "counted": "Counted",
+      "missed": "Missed",
+      "extra": "False steps",
+      "soundOn": "Hear the steps",
+      "soundOff": "Stop the sound",
+      "labNote": "Simulated signal from a sensor that reads 0.15 g too high, not recorded data. The detectors really run in your browser.",
+      "legendTrue": "counted correctly",
+      "legendFalse": "false step",
+      "legendTick": "a real step",
+      "legendLine": "threshold",
+      "chart": "Acceleration over 12 seconds with detected steps marked",
+      "actLabel": "Before university",
+      "actTitle": "Learning by selling",
+      "actIntro": "Student council, competitions and one school business, all while I was in high school.",
+      "actPage": "Activities",
+      "actAll": "All activities",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "certLabel": "Certificates",
+      "certIntro": "Competitions, courses and seminars since 2021. Open one to see it larger.",
+      "types": {
+        "all": "All",
+        "award": "Awards",
+        "business": "Business",
+        "tech": "Technology",
+        "lead": "Leadership",
+        "skill": "Skills"
+      },
+      "noImage": "Listed on LinkedIn",
+      "close": "Close",
+      "foot": "Animations by React Bits",
+      "ghTitle": "GitHub contributions",
+      "ghCount": "contributions in the last year",
+      "ghLess": "Less",
+      "ghMore": "More"
+    },
+    "id": {
+      "nav": {
+        "about": "Tentang",
+        "projects": "Proyek",
+        "activities": "Kegiatan",
+        "certificates": "Sertifikat"
+      },
+      "home": "Beranda",
+      "menu": "Menu",
+      "switchTo": "English",
+      "role": "Mahasiswa Sistem Informasi",
+      "pitch": "yang membuat Stradio, aplikasi yang menyesuaikan musik dengan tempo larimu.",
+      "hello": "Sapa saya",
+      "see": "Lihat proyek",
+      "strip": [
+        "Otomasi",
+        "Machine learning",
+        "Sistem kreatif",
+        "Aplikasi Android",
+        "Rencana bisnis"
+      ],
+      "workLabel": "Karya pilihan",
+      "workTitle": "Yang sedang saya buat",
+      "workIntro": "Proyek tim dari kampus, satu lomba, dan satu aplikasi untuk pelari.",
+      "all": "Semua proyek",
+      "projectsTitle": "Semua proyek",
+      "search": "Cari proyek",
+      "none": "Tidak ada proyek yang cocok. Coba “Flutter” atau “web”.",
+      "stradioLabel": "Di dalam Stradio",
+      "stradioTitle": "Menghitung langkah",
+      "stradioIntro": "Musik hanya bisa mengikuti kakimu kalau setiap langkah ditemukan. Inilah yang membuatnya sulit.",
+      "tiles": {
+        "run": "Lari stabil adalah kasus termudah",
+        "swing": "Ponsel yang berayun bukan langkah",
+        "walk": "Berjalan hampir tidak meninggalkan jejak",
+        "change": "Pelari tidak pernah satu tempo",
+        "jump": "Mendarat terlihat seperti langkah tambahan"
+      },
+      "steps": "terhitung",
+      "falseSteps": "palsu",
+      "missedSteps": "terlewat",
+      "openLab": "Buka lab langkah",
+      "mapTitle": "Peta langkah",
+      "mapCount": "langkah dalam 12 detik",
+      "less": "Pelan",
+      "more": "Keras",
+      "mapNote": "Data gerak simulasi. Kolom yang lebih tinggi dan terang berarti benturan lebih keras.",
+      "lower": {
+        "run": "lari stabil",
+        "walk": "berjalan",
+        "change": "ganti tempo",
+        "jog": "lari pelan"
+      },
+      "statement": "Saya lebih memilih satu hal yang akurat daripada sepuluh hal yang hampir jadi.",
+      "toolsNote": "Bahasa dan alat yang saya kuasai, ditambah Flutter dan Dart yang saya pelajari sambil membuat Stradio.",
+      "bioLabel": "Biografi",
+      "bioRole": [
+        "Mahasiswa Sistem Informasi",
+        "di Universitas Negeri Semarang."
+      ],
+      "bio": [
+        "Saya tertarik pada otomasi, machine learning, dan sistem kreatif. Saat ini wujudnya adalah Stradio dan beberapa proyek tim lainnya.",
+        "Saya masuk ke dunia kode dari bisnis. Di SMA saya memimpin seksi kewirausahaan OSIS, berjualan minuman di gerbang sekolah, dan ikut beberapa lomba rencana bisnis."
+      ],
+      "storyLabel": "Sejauh ini",
+      "storyTitle": "Dari berjualan di sekolah ke membuat aplikasi.",
+      "pathTitle": "Dari langkah menjadi musik",
+      "path": [
+        [
+          "Baca sensor",
+          "Ponsel melaporkan gerakannya berkali-kali per detik."
+        ],
+        [
+          "Buang gravitasi",
+          "Yang tersisa hanya gerakan pelari."
+        ],
+        [
+          "Temukan puncak",
+          "Setiap hentakan kaki adalah lonjakan singkat."
+        ],
+        [
+          "Periksa lembah",
+          "Goyangan kecil tidak dihitung."
+        ],
+        [
+          "Sesuaikan musik",
+          "Langkah per menit menentukan tempo."
+        ]
+      ],
+      "teamLabel": "Bekerja dalam tim",
+      "teamTitle": "Saya juga suka bagian sebelum menulis kode.",
+      "team": [
+        "Untuk Collab, kami menyurvei 20 mahasiswa dari empat program studi untuk memastikan masalahnya nyata. Untuk proyek petani, kami membandingkan empat ide, memilih satu, lalu memangkasnya menjadi tiga fitur.",
+        "Awalnya memang lebih lambat, tapi kami jadi tahu apa yang tidak perlu dibuat."
+      ],
+      "factsLabel": "Singkatnya",
+      "factsTitle": "Selebihnya.",
+      "closing": "Punya proyek yang butuh satu orang lagi?",
+      "labTitle": "Lab langkah",
+      "labIntro": "Rencananya, empat detektor dibandingkan dalam tujuh situasi. Coba semuanya di sini.",
+      "situation": "Yang sedang dilakukan pelari",
+      "scenarios": {
+        "stand": "Berdiri diam",
+        "swing": "Mengayun ponsel",
+        "walk": "Berjalan",
+        "jog": "Lari pelan",
+        "run": "Lari stabil",
+        "change": "Ganti tempo",
+        "jump": "Lari lalu lompat"
+      },
+      "signal": "Sinyal",
+      "raw": "Magnitudo mentah",
+      "comp": "Tanpa gravitasi",
+      "detector": "Detektor",
+      "fixed": "Ambang tetap",
+      "adaptive": "Adaptif + puncak ke lembah",
+      "taken": "Langkah asli",
+      "counted": "Terhitung",
+      "missed": "Terlewat",
+      "extra": "Langkah palsu",
+      "soundOn": "Dengarkan langkahnya",
+      "soundOff": "Matikan suara",
+      "labNote": "Sinyal simulasi dari sensor yang terbaca 0,15 g terlalu tinggi, bukan data rekaman. Detektornya benar-benar berjalan di browsermu.",
+      "legendTrue": "terhitung benar",
+      "legendFalse": "langkah palsu",
+      "legendTick": "langkah asli",
+      "legendLine": "ambang",
+      "chart": "Percepatan selama 12 detik dengan tanda langkah yang terdeteksi",
+      "actLabel": "Sebelum kuliah",
+      "actTitle": "Belajar dari berjualan",
+      "actIntro": "OSIS, lomba, dan satu usaha sekolah, semuanya saat saya masih SMA.",
+      "actPage": "Kegiatan",
+      "actAll": "Semua kegiatan",
+      "prev": "Foto sebelumnya",
+      "next": "Foto berikutnya",
+      "certLabel": "Sertifikat",
+      "certIntro": "Lomba, kursus, dan seminar sejak 2021. Buka salah satu untuk melihat lebih besar.",
+      "types": {
+        "all": "Semua",
+        "award": "Prestasi",
+        "business": "Bisnis",
+        "tech": "Teknologi",
+        "lead": "Kepemimpinan",
+        "skill": "Keterampilan"
+      },
+      "noImage": "Tercantum di LinkedIn",
+      "close": "Tutup",
+      "foot": "Animasi dari React Bits",
+      "ghTitle": "Kontribusi GitHub",
+      "ghCount": "kontribusi dalam setahun terakhir",
+      "ghLess": "Sedikit",
+      "ghMore": "Banyak"
+    }
+  }
+}
