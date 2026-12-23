@@ -56,29 +56,6 @@
       "page": ""
     },
     {
-      "id": "farm",
-      "title": {
-        "en": "Farm to Meal",
-        "id": "Farm to Meal"
-      },
-      "body": {
-        "en": "Farmers sell the whole harvest, because it becomes ready-made meals sold straight to the public.",
-        "id": "Petani menjual seluruh hasil panen, karena diolah menjadi makanan siap santap untuk masyarakat."
-      },
-      "kind": {
-        "en": "Team of four",
-        "id": "Tim empat orang"
-      },
-      "tags": [
-        "JavaScript",
-        "LLM",
-        "MVP"
-      ],
-      "repo": "",
-      "site": "",
-      "page": ""
-    },
-    {
       "id": "kos",
       "title": {
         "en": "Kos Review",
@@ -104,22 +81,23 @@
     {
       "id": "law",
       "title": {
-        "en": "P2MW-LAW",
-        "id": "P2MW-LAW"
+        "en": "Legit",
+        "id": "Legit"
       },
       "body": {
-        "en": "The website for our competition entry. I design the screens in Google Stitch, then build them.",
-        "id": "Website untuk karya lomba kami. Saya merancang tampilannya di Google Stitch, lalu membangunnya."
+        "en": "Helps law students in Indonesia find a career that fits. They play through a campus story, and their choices grow a tree that points to one of 16 legal professions.",
+        "id": "Membantu mahasiswa hukum menemukan karier yang cocok. Mereka menjalani cerita kampus, dan pilihannya menumbuhkan pohon yang mengarah ke satu dari 16 profesi hukum."
       },
       "kind": {
-        "en": "Competition",
-        "id": "Lomba"
+        "en": "P2MW-LAW competition",
+        "id": "Lomba P2MW-LAW"
       },
       "tags": [
-        "Web",
-        "Google Stitch"
+        "Next.js",
+        "TypeScript",
+        "Supabase"
       ],
-      "repo": "",
+      "repo": "https://github.com/dandy63609/legit_2",
       "site": "",
       "page": ""
     }
