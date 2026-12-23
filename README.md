@@ -18,18 +18,14 @@ The admin page runs only on your computer. It is not part of the website that go
 - Photos are made smaller automatically. For a PDF, the first page is used.
 - If you leave one language empty, the other one is shown.
 
-## Put it online
+## The live website
 
-The code is at https://github.com/dandy63609/porto.
+https://porto.dandy-adya2006.workers.dev
 
-Connect that repository in Vercel, Netlify or Cloudflare Pages:
+Cloudflare rebuilds it by itself, a minute or two after every push to `main` on https://github.com/dandy63609/porto.
+**Publish** in the admin page does that push for content and photos. For design or code changes, use `git add`, `git commit` and `git push`.
 
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run build` |
-| Output folder | `dist` |
-
-After that, **Publish** in the admin page updates the live website. It sends content and photos only. For design or code changes, use `git add`, `git commit` and `git push`.
+The settings are in `wrangler.jsonc`. Build results are in the Cloudflare dashboard, under Workers & Pages, porto, Deployments.
 
 ## Where things are
 

@@ -1,0 +1,10 @@
+// Where the website goes online: https://porto.dandy-adya2006.workers.dev
+// Cloudflare builds and publishes it by itself after every push to main.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "porto",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist" }
+}
