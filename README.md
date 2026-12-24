@@ -35,6 +35,7 @@ The settings are in `wrangler.jsonc`. Build results are in the Cloudflare dashbo
 | Photos and certificates | `public/media/` |
 | Admin page | `admin/` |
 | Colors and layout | `src/styles.css` |
+| Light mode | `src/light.css`, colors for drawings in `src/theme.js`, landscape in `public/scene/` |
 | Step simulation and detectors | `src/steps.js` |
 | Tennis court and hobby drawings | `src/TennisCourt.jsx`, `src/Hobbies.jsx` |
 | Saved copy of the GitHub graph | `src/data/github.json` |
@@ -43,5 +44,5 @@ The GitHub graph asks github-contributions-api.jogruber.de for today's numbers. 
 
 ## React Bits
 
-Used: BlurText, TiltedCard, SpotlightCard, LogoLoop, Magnet, CountUp, Dock, ScrollReveal. They are in `src/reactbits/`.
+Used: BlurText, TiltedCard, SpotlightCard, LogoLoop, Magnet, CountUp, Dock, ScrollReveal, and ASCIIPhoto (their ASCIIText, changed to draw the hero photo in dark mode). They are in `src/reactbits/`.
 Their license (`LICENSE.md` there) lets you use them in your own site, but not resell or redistribute the components on their own.

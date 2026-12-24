@@ -19,7 +19,9 @@ function Profile({ data, set, onError }) {
   return (
     <div className="form">
       <h2>Profile and links</h2>
-      <OneImage label="Portrait" mode="square" name="portrait" value={data.photo} onChange={photo => set({ ...data, photo })} onError={onError} />
+      <OneImage label="Home page photo, without background" mode="clear" name="cutout" value={data.cutout} onChange={cutout => set({ ...data, cutout })} onError={onError}
+        hint="Use a PNG with the background removed (remove.bg does this for free). If you remove it, the portrait below is shown instead." />
+      <OneImage label="Portrait on the About page" mode="square" name="portrait" value={data.photo} onChange={photo => set({ ...data, photo })} onError={onError} />
       {text('role', 'Who you are')}
       {text('pitch', 'What you’re building')}
       {text('statement', 'Quote on the home page')}

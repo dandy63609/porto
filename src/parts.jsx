@@ -5,6 +5,7 @@ import { LuArrowRight, LuChevronLeft, LuChevronRight, LuExternalLink, LuHouse, L
 import { SiCplusplus, SiCss, SiDart, SiFlutter, SiHtml5, SiJavascript, SiNodedotjs, SiPython } from 'react-icons/si';
 import SpotlightCard from './reactbits/SpotlightCard.jsx';
 import Dock from './reactbits/Dock.jsx';
+import { useColors, useTheme } from './theme.js';
 import { links } from './content.js';
 
 export const Lights = () => <span className="lights" aria-hidden="true"><i /><i /><i /></span>;
@@ -22,7 +23,7 @@ export const More = ({ href, children }) => (
 export function ProjectWindow({ project, t }) {
   const [title, body, kind] = t.items[project.id];
   return (
-    <SpotlightCard className="win" spotlightColor="#ffffff" intensity={0.1} spotlightSize={260} borderGlow={0.5}>
+    <SpotlightCard className="win" theme={useTheme()} spotlightColor={useColors().light} intensity={0.1} spotlightSize={260} borderGlow={0.5}>
       <div className="win-bar">
         <Lights />
         <span>{kind}</span>
@@ -45,7 +46,7 @@ const TOOLS = [
 
 export const ToolDock = () => (
   <div className="dock-space">
-    <Dock items={TOOLS.map(([label, Icon]) => ({ label, icon: <Icon /> }))} baseItemSize={46} magnification={70} distance={150} panelHeight={64} gap={8} />
+    <Dock theme={useTheme()} items={TOOLS.map(([label, Icon]) => ({ label, icon: <Icon /> }))} baseItemSize={46} magnification={70} distance={150} panelHeight={64} gap={8} />
   </div>
 );
 

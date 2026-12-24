@@ -3,6 +3,7 @@
 import data from './data/site.json';
 
 export const photo = data.photo && `./media/${data.photo}`;
+export const cutout = data.cutout && `./media/${data.cutout}`; // you without a background, for the home page
 export const { links, projects, activities, certificates, hobbies = [] } = data;
 
 // Missing translation? Show the other language instead of nothing.

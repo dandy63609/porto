@@ -134,13 +134,17 @@ function Crop({ canvas, mode, onDone, onCancel }) {
   );
 }
 
-export function OneImage({ label, value, onChange, name, mode, onError }) {
+export function OneImage({ label, hint, value, onChange, name, mode, onError }) {
   const [canvas, setCanvas] = useState(null);
   const [busy, setBusy] = useState(false);
   const take = async ([file]) => {
     if (!file) return;
     setBusy(true);
-    try { setCanvas(await readImage(file, mode === 'square' ? 2400 : 1000)); onError(''); } catch (e) { onError(e.message); }
+    try {
+      if (mode === 'clear') onChange(await upload(await readImage(file, 900, true), name, true));
+      else setCanvas(await readImage(file, mode === 'square' ? 2400 : 1000));
+      onError('');
+    } catch (e) { onError(e.message); }
     setBusy(false);
   };
   const done = async out => {
@@ -157,6 +161,7 @@ export function OneImage({ label, value, onChange, name, mode, onError }) {
           {value && <button type="button" className="ghost" onClick={() => onChange('')}><LuX />Remove</button>}
         </div>
       </div>
+      {hint && <small>{hint}</small>}
       {canvas && <Crop canvas={canvas} mode={mode} onDone={done} onCancel={() => setCanvas(null)} />}
     </div>
   );

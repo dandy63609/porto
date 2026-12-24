@@ -2,15 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { LuFootprints } from 'react-icons/lu';
 import CountUp from './reactbits/CountUp.jsx';
 import { useSteps } from './StepTrace.jsx';
+import { useColors } from './theme.js';
 
 const ORDER = ['run', 'walk', 'change', 'jog'];
 const ROWS = 7;
-const SHADES = ['#2c2c2c', '#565656', '#868686', '#bdbdbd', '#ffffff'];
 const SWEEP = 6; // seconds per pass
 
 // The motion signal as a grid of cells: each column is a slice of time.
 export default function StepMap({ t }) {
   const ref = useRef(null);
+  const { shades } = useColors();
   const [turn, setTurn] = useState(0);
   const name = ORDER[turn % ORDER.length];
   const data = useSteps(name, true, true);
@@ -49,7 +50,7 @@ export default function StepMap({ t }) {
           const up = ROWS - r;
           let shade = 0;
           if (up <= tall) shade = Math.min(4, 1 + Math.floor((up / ROWS) * 3.2) + (fresh > 0 ? 1 : 0));
-          ctx.fillStyle = SHADES[shade];
+          ctx.fillStyle = shades[shade];
           ctx.beginPath();
           ctx.roundRect(c * step + gap / 2, r * step + gap / 2, step - gap, step - gap, step * 0.2);
           ctx.fill();
@@ -71,7 +72,7 @@ export default function StepMap({ t }) {
     });
     view.observe(canvas);
     return () => { cancelAnimationFrame(raf); size.disconnect(); view.disconnect(); };
-  }, [data]);
+  }, [data, shades]);
 
   return (
     <div className="map">
@@ -80,7 +81,7 @@ export default function StepMap({ t }) {
       <p className="map-count"><b><CountUp key={name} from={0} to={data.hits.length} duration={1.2} /></b> {t.mapCount} {t.lower[name]}</p>
       <div className="panel map-panel">
         <canvas ref={ref} role="img" aria-label={t.mapNote} />
-        <p className="scale">{t.less}{SHADES.map(s => <i key={s} style={{ background: s }} />)}{t.more}</p>
+        <p className="scale">{t.less}{shades.map(s => <i key={s} style={{ background: s }} />)}{t.more}</p>
       </div>
       <p className="note">{t.mapNote}</p>
     </div>

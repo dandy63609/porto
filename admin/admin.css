@@ -44,7 +44,8 @@ textarea { resize: vertical; } input:focus, textarea:focus, select:focus { borde
 .row { display: flex; gap: 10px; width: 100%; padding: 16px 8px 16px 16px; border-radius: 14px; background: #1b1b1b; } .row > div { flex: 1; display: grid; gap: 14px; } .row .tools { flex-direction: column; }
 
 .pick { position: relative; align-self: flex-start; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; } .pick:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
-.one { display: flex; align-items: center; gap: 16px; } .one > div { display: flex; flex-wrap: wrap; gap: 8px; } .one img { width: 220px; border-radius: 10px; } .one.square img { width: 110px; filter: grayscale(1); }
+.one { display: flex; align-items: center; gap: 16px; } .one > div { display: flex; flex-wrap: wrap; gap: 8px; } .one img { width: 220px; border-radius: 10px; } .one.clear img { width: 130px; background: #333; }
+.one.square img { width: 110px; filter: grayscale(1); }
 .many { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; } .many figure { margin: 0; border-radius: 12px; overflow: hidden; background: #1f1f1f; } .many img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; } .many .tools { justify-content: center; } .many:empty { display: none; }
 .crop { width: min(640px, calc(100vw - 24px)); padding: 20px; border: 0; border-radius: 18px; background: #222; color: var(--ink); } .crop[open] { display: grid; gap: 16px; } .crop::backdrop { background: #000b; }
 .crop-view { display: grid; place-items: center; max-height: 54vh; overflow: auto; border-radius: 10px; background: #111; } .crop canvas { max-width: 100%; } .crop canvas.square { width: 300px; filter: grayscale(1); }

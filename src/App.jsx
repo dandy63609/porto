@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
-import { LuLanguages, LuMenu, LuX } from 'react-icons/lu';
+import { flushSync } from 'react-dom';
+import { LuLanguages, LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { About, Activities, Home, Projects, Stradio } from './pages.jsx';
 import Certificates from './Certificates.jsx';
 import { Lights, Social } from './parts.jsx';
+import Backdrop from './Backdrop.jsx';
+import { Theme, startTheme } from './theme.js';
 import { links, text } from './content.js';
 
 const savedLang = () => {
@@ -17,6 +20,7 @@ export default function App() {
   const [lang, setLang] = useState(savedLang);
   const [[page, part], setRoute] = useState(readHash);
   const [menu, setMenu] = useState(false);
+  const [theme, setTheme] = useState(startTheme);
   const t = text[lang];
 
   useEffect(() => {
@@ -32,19 +36,44 @@ export default function App() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
   }, [lang, page]);
 
+  // The new look opens as a circle from the button, where the browser can do that.
+  const switchTheme = e => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const change = () => flushSync(() => {
+      document.documentElement.dataset.theme = next;
+      setTheme(next);
+    });
+    try { localStorage.setItem('theme', next); } catch { /* private mode */ }
+    const box = e.currentTarget.getBoundingClientRect();
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(change).ready.then(() => document.documentElement.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+      { duration: 700, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+    )).catch(() => {});
+  };
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+
   const first = t.scenarios[part] ? part : 'swing';
   const view = page === 'about' ? <About t={t} /> : page === 'projects' ? <Projects t={t} />
     : page === 'stradio' ? <Stradio t={t} first={first} /> : page === 'activities' ? <Activities t={t} part={part} />
     : page === 'certificates' ? <Certificates t={t} lang={lang} /> : <Home t={t} />;
 
+  const home = !['about', 'projects', 'stradio', 'activities', 'certificates'].includes(page);
+  const themeLabel = theme === 'dark' ? t.toLight : t.toDark;
+
   return (
-    <div className="window">
+    <Theme.Provider value={theme}>
+    {theme === 'light' && <Backdrop home={home} />}
+    <div className={`window${home ? '' : ' on-inner'}`}>
       <header>
         <a className="home" href="#home" aria-label={t.home}><Lights /></a>
         <nav className={menu ? 'open' : ''}>
           {Object.entries(t.nav).map(([id, name]) => <a key={id} href={`#${id}`} aria-current={page === id ? 'page' : undefined}>{name}</a>)}
         </nav>
         <div className="tools">
+          <button type="button" aria-label={themeLabel} title={themeLabel} onClick={switchTheme}>{theme === 'dark' ? <LuSun /> : <LuMoon />}</button>
           <button type="button" aria-label={t.switchTo} title={t.switchTo} onClick={() => setLang(lang === 'en' ? 'id' : 'en')}><LuLanguages /></button>
           <button type="button" className="burger" aria-label={t.menu} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <LuX /> : <LuMenu />}</button>
         </div>
@@ -52,5 +81,6 @@ export default function App() {
       <main key={page || 'home'}>{view}</main>
       <footer><Social />{links.email && <p><a className="mail" href={`mailto:${links.email}`}>{links.email}</a></p>}<p>{t.foot}</p></footer>
     </div>
+    </Theme.Provider>
   );
 }

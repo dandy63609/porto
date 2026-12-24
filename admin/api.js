@@ -13,13 +13,15 @@ export const save = data => call('/content', { method: 'PUT', body: JSON.stringi
 export const gitStatus = () => call('/git');
 export const gitPublish = () => call('/git', { method: 'POST' });
 
-export const upload = async (canvas, name) => {
-  const blob = await new Promise(ok => canvas.toBlob(ok, 'image/jpeg', 0.84));
+// WebP keeps see-through parts, JPEG doesn't.
+export const upload = async (canvas, name, clear = false) => {
+  const blob = await new Promise(ok => canvas.toBlob(ok, clear ? 'image/webp' : 'image/jpeg', 0.84));
+  if (clear && blob.type !== 'image/webp') throw new Error('This browser can’t save see-through pictures. Use Chrome or Edge for this photo.');
   return (await call(`/image?name=${encodeURIComponent(name)}`, { method: 'POST', body: blob })).file;
 };
 
 // Any photo or the first page of a PDF, drawn on a canvas no wider than `max`.
-export async function readImage(file, max = 1200) {
+export async function readImage(file, max = 1200, clear = false) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
@@ -38,8 +40,10 @@ export async function readImage(file, max = 1200) {
   const scale = Math.min(1, max / image.width);
   canvas.width = Math.round(image.width * scale);
   canvas.height = Math.round(image.height * scale);
-  ctx.fillStyle = '#fff'; // see-through PNGs get a white background
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (!clear) {
+    ctx.fillStyle = '#fff'; // see-through PNGs get a white background
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
   ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
   return canvas;
 }

@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dandy Adya Deswara</title>
-<meta name="claude:search" content="Personal portfolio website for Dandy Adya Deswara, an information systems student. Monochrome black and white, styled as a macOS browser window with traffic-light buttons. Has Home, About, Projects, Activities, Certificates and Stradio pages, a photo gallery, a filterable certificate grid, project cards shaped like small windows, a dot-grid step map, a dock of tools and an interactive step-detection lab. English and Indonesian. Built with React and React Bits animations.">
+<meta name="claude:search" content="Personal portfolio website for Dandy Adya Deswara, an information systems student. Styled as a macOS browser window with traffic-light buttons. Dark mode is black and white; light mode is green and white with a dreamy grass tennis court above the clouds. Has Home, About, Projects, Activities, Certificates and Stradio pages, a photo gallery, a filterable certificate grid, project cards shaped like small windows, a dot-grid step map, a dock of tools and an interactive step-detection lab. English and Indonesian. Built with React and React Bits animations.">
 <meta name="description" content="Dandy Adya Deswara, information systems student at Universitas Negeri Semarang. Building Stradio, an app that matches music to your running pace.">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f8f1" media="(prefers-color-scheme: light)">
+<script>
+// Before anything is drawn: your last choice, or the device setting.
+{ const root = document.documentElement; let saved; try { saved = localStorage.getItem('theme'); } catch {}
+root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+</script>
+<style>html { background: #0b0b0b; } html[data-theme=light] { background: #f4f8f1; }</style>
 </head>
-<body style="background:#0b0b0b">
+<body>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>
 </body>

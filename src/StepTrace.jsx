@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { RATE, SECONDS, detect, score, simulate } from './steps.js';
-
-const COLORS = { trace: '#f2f2f2', rest: '#3d3d3d', ok: '#ffffff', bad: '#ffffff', tick: '#7d7d7d', line: '#6a6a6a' };
+import { useColors } from './theme.js';
 
 export function useSteps(scenario, comp, adaptive) {
   return useMemo(() => {
@@ -14,6 +13,7 @@ export function useSteps(scenario, comp, adaptive) {
 // Draws the signal and sweeps a playhead over it. onStep fires on every counted step.
 export default function StepTrace({ data, height = 260, showLine = false, label, onStep }) {
   const ref = useRef(null);
+  const colors = useColors();
   const stepRef = useRef(onStep);
   stepRef.current = onStep;
 
@@ -46,25 +46,25 @@ export default function StepTrace({ data, height = 260, showLine = false, label,
       ctx.clearRect(0, 0, w, height);
       const end = data.x.length - 1;
       const head = Math.min(end, Math.floor(now * RATE));
-      path(head, end, COLORS.rest, 1.5);
+      path(head, end, colors.rest, 1.5);
       if (showLine) {
         ctx.setLineDash([3, 5]);
         ctx.beginPath();
         data.line.forEach((v, i) => ctx.lineTo(X(i), Y(v)));
-        ctx.strokeStyle = COLORS.line;
+        ctx.strokeStyle = colors.limit;
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.setLineDash([]);
       }
-      path(0, head, COLORS.trace, 2);
-      ctx.fillStyle = COLORS.tick;
+      path(0, head, colors.trace, 2);
+      ctx.fillStyle = colors.tick;
       data.truth.forEach(t => ctx.fillRect(X(t * RATE) - 1, height - 16, 2, 10));
       data.marked.forEach(m => {
         if (m.t > now) return;
         const x = X(m.i);
         const y = Y(data.x[m.i]);
         const age = now - m.t;
-        ctx.strokeStyle = ctx.fillStyle = m.ok ? COLORS.ok : COLORS.bad;
+        ctx.strokeStyle = ctx.fillStyle = colors.step;
         if (age < 0.6 && !still) {
           ctx.globalAlpha = 1 - age / 0.6;
           ctx.lineWidth = 2;
@@ -120,7 +120,7 @@ export default function StepTrace({ data, height = 260, showLine = false, label,
       size.disconnect();
       view.disconnect();
     };
-  }, [data, height, showLine]);
+  }, [data, height, showLine, colors]);
 
   return <canvas ref={ref} className="trace" style={{ height }} role="img" aria-label={label} />;
 }

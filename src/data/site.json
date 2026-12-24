@@ -1,5 +1,6 @@
 {
   "photo": "portrait.jpg",
+  "cutout": "cutout.webp",
   "links": {
     "github": "https://github.com/dandy63609",
     "linkedin": "https://www.linkedin.com/in/dandyadya/",
@@ -31,6 +32,265 @@
       "repo": "https://github.com/dandy63609/stradio_app",
       "site": "",
       "page": "stradio"
+    },
+    {
+      "id": "reffband",
+      "title": {
+        "en": "Reffband",
+        "id": "Reffband"
+      },
+      "body": {
+        "en": "Helps local bands in Indonesia get booked. Each band shows its songs, rate and stage needs, and event organizers search by genre, city and fee, then message the band on WhatsApp.",
+        "id": "Membantu band lokal di Indonesia mendapat panggung. Tiap band menampilkan lagu, tarif, dan kebutuhan panggungnya, lalu penyelenggara acara mencari berdasarkan genre, kota, dan honor, dan menghubungi band lewat WhatsApp."
+      },
+      "kind": {
+        "en": "Team project",
+        "id": "Proyek tim"
+      },
+      "tags": [
+        "React",
+        "Express",
+        "PostgreSQL",
+        "Cloudflare"
+      ],
+      "repo": "https://github.com/dandy63609/panggung-lokal",
+      "site": "https://reffband.studio",
+      "page": ""
+    },
+    {
+      "id": "law",
+      "title": {
+        "en": "Legit",
+        "id": "Legit"
+      },
+      "body": {
+        "en": "Helps law students in Indonesia find a career that fits. They play through a campus story, and their choices grow a tree that points to one of 16 legal professions.",
+        "id": "Membantu mahasiswa hukum menemukan karier yang cocok. Mereka menjalani cerita kampus, dan pilihannya menumbuhkan pohon yang mengarah ke satu dari 16 profesi hukum."
+      },
+      "kind": {
+        "en": "P2MW-LAW competition",
+        "id": "Lomba P2MW-LAW"
+      },
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Supabase"
+      ],
+      "repo": "https://github.com/dandy63609/legit_2",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "buzzer",
+      "title": {
+        "en": "Lacak Buzzer",
+        "id": "Lacak Buzzer"
+      },
+      "body": {
+        "en": "Checks how an X account behaves, like repeated messages, hashtags and posting rhythm, and gives a 0 to 100 risk score for coordinated posting. I worked on the backend.",
+        "id": "Memeriksa perilaku akun X, seperti pesan berulang, tagar, dan ritme posting, lalu memberi skor risiko 0 sampai 100 untuk posting terkoordinasi. Saya mengerjakan backend."
+      },
+      "kind": {
+        "en": "Team project",
+        "id": "Proyek tim"
+      },
+      "tags": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Firestore"
+      ],
+      "repo": "https://github.com/Yogs4R/lacak-buzzer",
+      "site": "https://lacakbuzzer.web.id",
+      "page": ""
+    },
+    {
+      "id": "martinos-bot",
+      "title": {
+        "en": "Martinos Kos Bot",
+        "id": "Martinos Kos Bot"
+      },
+      "body": {
+        "en": "A WhatsApp bot for a boarding house. Tenants check their electricity bill and send proof of payment, and the admin approves it in the same chat.",
+        "id": "Bot WhatsApp untuk sebuah kos. Penghuni mengecek tagihan listrik dan mengirim bukti bayar, lalu admin menyetujuinya di chat yang sama."
+      },
+      "kind": {
+        "en": "Team project",
+        "id": "Proyek tim"
+      },
+      "tags": [
+        "Node.js",
+        "WhatsApp",
+        "Supabase",
+        "LLM"
+      ],
+      "repo": "https://github.com/dandy63609/Dormitory-chatbot-monthly-payment",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "martinos-os",
+      "title": {
+        "en": "Kos Martinos OS",
+        "id": "Kos Martinos OS"
+      },
+      "body": {
+        "en": "The admin dashboard beside the bot. It shows every room and who has or hasn’t paid for electricity this month.",
+        "id": "Dasbor admin pendamping bot. Menampilkan setiap kamar dan siapa yang sudah atau belum membayar listrik bulan ini."
+      },
+      "kind": {
+        "en": "Dashboard",
+        "id": "Dasbor"
+      },
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Supabase"
+      ],
+      "repo": "https://github.com/dandy63609/dormitory-admin-dashboard",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "karirku",
+      "title": {
+        "en": "KarirKu",
+        "id": "KarirKu"
+      },
+      "body": {
+        "en": "Helps job seekers prepare: several CVs, job listings that fit, and a tracker for every application. I built the part that collects the listings from job boards.",
+        "id": "Membantu pencari kerja bersiap: beberapa CV, lowongan yang cocok, dan pelacak lamaran. Saya membuat bagian yang mengumpulkan lowongan dari situs kerja."
+      },
+      "kind": {
+        "en": "Team project",
+        "id": "Proyek tim"
+      },
+      "tags": [
+        "Node.js",
+        "Express",
+        "Prisma",
+        "Web scraping"
+      ],
+      "repo": "https://github.com/Syalomita123/Karirku",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "sundaynese",
+      "title": {
+        "en": "Sundaynese",
+        "id": "Sundaynese"
+      },
+      "body": {
+        "en": "A pixel-art comedy game about one day in the life of a lazy Sundanese dad, played through small mini-games from waking up to bedtime.",
+        "id": "Game komedi pixel-art tentang satu hari seorang bapak Sunda yang malas, dimainkan lewat mini-game dari bangun sampai tidur."
+      },
+      "kind": {
+        "en": "Game, final project",
+        "id": "Game, proyek akhir"
+      },
+      "tags": [
+        "Java",
+        "Greenfoot",
+        "OOP",
+        "Pixel art"
+      ],
+      "repo": "https://github.com/dandy63609/Sundaynese",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "stradio-web",
+      "title": {
+        "en": "Stradio website",
+        "id": "Situs web Stradio"
+      },
+      "body": {
+        "en": "The landing page for Stradio. A runner moves frame by frame as you scroll, with the app’s music playing.",
+        "id": "Halaman promosi Stradio. Seorang pelari bergerak bingkai demi bingkai saat kamu menggulir, diiringi musik aplikasinya."
+      },
+      "kind": {
+        "en": "Website",
+        "id": "Website"
+      },
+      "tags": [
+        "React",
+        "GSAP",
+        "Tailwind CSS"
+      ],
+      "repo": "https://github.com/dandy63609/stradio_web",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "step-lab",
+      "title": {
+        "en": "Step detection experiment",
+        "id": "Eksperimen deteksi langkah"
+      },
+      "body": {
+        "en": "The research app before Stradio. It records the phone’s motion sensor and compares ways of counting steps, with the phone in the hand or in a pocket.",
+        "id": "Aplikasi riset sebelum Stradio. Merekam sensor gerak ponsel dan membandingkan cara menghitung langkah, dengan ponsel di tangan atau di saku."
+      },
+      "kind": {
+        "en": "Research",
+        "id": "Riset"
+      },
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Sensors"
+      ],
+      "repo": "https://github.com/dandy63609/smartphone-step-detection-experiment",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "reffband-zine",
+      "title": {
+        "en": "Reffband, first version",
+        "id": "Reffband, versi pertama"
+      },
+      "body": {
+        "en": "The first Reffband prototype, where each band’s press kit opens like a folded paper booklet in 3D.",
+        "id": "Prototipe pertama Reffband. Profil tiap band terbuka seperti buklet kertas lipat dalam 3D."
+      },
+      "kind": {
+        "en": "Prototype",
+        "id": "Prototipe"
+      },
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Framer Motion"
+      ],
+      "repo": "https://github.com/dandy63609/Reffband_ver1",
+      "site": "",
+      "page": ""
+    },
+    {
+      "id": "porto",
+      "title": {
+        "en": "This website",
+        "id": "Situs web ini"
+      },
+      "body": {
+        "en": "My portfolio, with a light mode, a dark mode, a small tennis court to play on and its own admin page.",
+        "id": "Portofolio saya, dengan mode terang, mode gelap, lapangan tenis kecil untuk dimainkan, dan halaman adminnya sendiri."
+      },
+      "kind": {
+        "en": "Website",
+        "id": "Website"
+      },
+      "tags": [
+        "React",
+        "Vite",
+        "React Bits",
+        "Cloudflare"
+      ],
+      "repo": "https://github.com/dandy63609/porto",
+      "site": "",
+      "page": ""
     },
     {
       "id": "collab",
@@ -75,29 +335,6 @@
         "Buildings"
       ],
       "repo": "",
-      "site": "",
-      "page": ""
-    },
-    {
-      "id": "law",
-      "title": {
-        "en": "Legit",
-        "id": "Legit"
-      },
-      "body": {
-        "en": "Helps law students in Indonesia find a career that fits. They play through a campus story, and their choices grow a tree that points to one of 16 legal professions.",
-        "id": "Membantu mahasiswa hukum menemukan karier yang cocok. Mereka menjalani cerita kampus, dan pilihannya menumbuhkan pohon yang mengarah ke satu dari 16 profesi hukum."
-      },
-      "kind": {
-        "en": "P2MW-LAW competition",
-        "id": "Lomba P2MW-LAW"
-      },
-      "tags": [
-        "Next.js",
-        "TypeScript",
-        "Supabase"
-      ],
-      "repo": "https://github.com/dandy63609/legit_2",
       "site": "",
       "page": ""
     }
@@ -796,7 +1033,9 @@
       "playTouch": "Slide to play",
       "rally": "Rally",
       "best": "Best",
-      "courtLabel": "A tennis court with a rally going on. Use the arrow keys to play."
+      "courtLabel": "A tennis court with a rally going on. Use the arrow keys to play.",
+      "toLight": "Switch to light mode",
+      "toDark": "Switch to dark mode"
     },
     "id": {
       "nav": {
@@ -956,7 +1195,9 @@
       "playTouch": "Geser untuk bermain",
       "rally": "Reli",
       "best": "Terbaik",
-      "courtLabel": "Lapangan tenis dengan reli yang sedang berjalan. Pakai tombol panah untuk bermain."
+      "courtLabel": "Lapangan tenis dengan reli yang sedang berjalan. Pakai tombol panah untuk bermain.",
+      "toLight": "Ganti ke mode terang",
+      "toDark": "Ganti ke mode gelap"
     }
   }
 }

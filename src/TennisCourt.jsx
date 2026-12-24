@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
+import { useColors } from './theme.js';
 
 // A tennis court seen from above, in thin lines. It rallies by itself.
 // Point at it (or slide a finger along it) and you take over the near player.
 //
 // Positions: u runs along the court (0 = your baseline, 1 = the far one),
 // v runs across it (0 to 1). On tall screens the court stands upright.
-const WHITE = '#f4f4f4';
-const LINE = '#5b5b5b';
 const REACH = 0.13; // how far from the racket's middle still counts as a hit
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
 export default function TennisCourt({ t }) {
   const ref = useRef(null);
+  const colors = useColors();
   const [score, setScore] = useState({ rally: 0, best: 0, playing: false });
 
   useEffect(() => {
@@ -46,26 +46,26 @@ export default function TennisCourt({ t }) {
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 1.25;
       ctx.lineCap = 'butt';
-      ctx.strokeStyle = LINE;
+      ctx.strokeStyle = colors.court;
       line([0, 0], [1, 0]); line([0, 1], [1, 1]); line([0, 0], [0, 1]); line([1, 0], [1, 1]);     // outside lines
       line([0, 0.125], [1, 0.125]); line([0, 0.875], [1, 0.875]);                                 // singles lines
       line([0.23, 0.125], [0.23, 0.875]); line([0.77, 0.125], [0.77, 0.875]); line([0.23, 0.5], [0.77, 0.5]); // service boxes
       line([0, 0.5], [0.018, 0.5]); line([1, 0.5], [0.982, 0.5]);                                 // centre marks
-      ctx.strokeStyle = '#a8a8a8';
+      ctx.strokeStyle = colors.net;
       ctx.setLineDash([2, 3]);
       line([0.5, -0.05], [0.5, 1.05]);                                                            // net
       ctx.setLineDash([]);
 
       marks.forEach(m => {
         ctx.globalAlpha = 1 - m.age / 0.9;
-        ctx.strokeStyle = WHITE;
+        ctx.strokeStyle = colors.ball;
         ctx.beginPath(); ctx.arc(...at(m.u, m.v), 3 + m.age * 16, 0, 7); ctx.stroke();
       });
       ctx.globalAlpha = 1;
 
       [0, 1].forEach(p => {
         const u = p === 0 ? -0.035 : 1.035;
-        ctx.strokeStyle = p === 0 && !playing ? '#cfcfcf' : p === 0 ? WHITE : '#8c8c8c';
+        ctx.strokeStyle = p === 0 && !playing ? colors.idle : p === 0 ? colors.you : colors.them;
         ctx.lineWidth = 3 + swing[p] * 3;
         ctx.lineCap = 'round';
         line([u, racket[p] - 0.075], [u, racket[p] + 0.075]);
@@ -77,19 +77,19 @@ export default function TennisCourt({ t }) {
         const b = ball(Math.max(0, s - k * 0.03));
         const [x, y] = at(b.u, b.v);
         ctx.globalAlpha = 0.16 * (1 - k / 7);
-        ctx.fillStyle = WHITE;
+        ctx.fillStyle = colors.ball;
         ctx.beginPath(); ctx.arc(x, y - b.z * 16, r * 0.8, 0, 7); ctx.fill();
       }
       const b = ball(s);
       const [x, y] = at(b.u, b.v);
       ctx.globalAlpha = 0.5 - b.z * 0.25;
-      ctx.fillStyle = '#000';
+      ctx.fillStyle = colors.shadow;
       ctx.beginPath(); ctx.ellipse(x + b.z * 5, y + 3 + b.z * 7, r, r * 0.7, 0, 0, 7); ctx.fill(); // shadow
       ctx.globalAlpha = 1;
       const size = r * (1 + b.z * 0.45);
-      ctx.fillStyle = WHITE;
+      ctx.fillStyle = colors.ball;
       ctx.beginPath(); ctx.arc(x, y - b.z * 16, size, 0, 7); ctx.fill();
-      ctx.strokeStyle = '#777';
+      ctx.strokeStyle = colors.seam;
       ctx.lineWidth = 1;
       ctx.save();
       ctx.translate(x, y - b.z * 16); ctx.rotate(shot.time * 7);
@@ -179,7 +179,7 @@ export default function TennisCourt({ t }) {
       view.disconnect();
       on.forEach(([name, fn]) => canvas.removeEventListener(name, fn));
     };
-  }, []);
+  }, [colors]);
 
   return (
     <>

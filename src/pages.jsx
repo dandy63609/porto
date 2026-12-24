@@ -4,6 +4,7 @@ import BlurText from './reactbits/BlurText.jsx';
 import TiltedCard from './reactbits/TiltedCard.jsx';
 import LogoLoop from './reactbits/LogoLoop.jsx';
 import Magnet from './reactbits/Magnet.jsx';
+import ASCIIPhoto from './reactbits/ASCIIPhoto.jsx';
 import ScrollReveal from './reactbits/ScrollReveal.jsx';
 import StepTrace, { useSteps } from './StepTrace.jsx';
 import StepLab from './StepLab.jsx';
@@ -11,7 +12,8 @@ import StepMap from './StepMap.jsx';
 import GithubMap from './GithubMap.jsx';
 import Hobbies, { BouncingBall } from './Hobbies.jsx';
 import { Crumb, Gallery, Label, More, ProjectWindow, ToolDock, hello } from './parts.jsx';
-import { activities, photo, projects } from './content.js';
+import { activities, cutout, photo, projects } from './content.js';
+import { useTheme } from './theme.js';
 
 const Name = () => (
   <div role="heading" aria-level="1"><BlurText className="name" text="Dandy Adya Deswara" delay={110} trigger="load" direction="bottom" distance={18} /></div>
@@ -28,6 +30,18 @@ const Portrait = ({ size }) => (
 );
 
 const small = matchMedia('(max-width: 680px)').matches; // phones get a small portrait beside the name
+
+// Dark mode draws the cut-out in characters. The real photo stays underneath for light mode, screen readers and browsers that can't.
+function Me() {
+  const dark = useTheme() === 'dark';
+  const [ascii, setAscii] = useState(false);
+  return (
+    <div className={`me${dark && ascii ? ' ascii' : ''}`}>
+      <img src={cutout} alt="Dandy Adya Deswara" width="1200" height="1483" />
+      {dark && <ASCIIPhoto src={cutout} asciiFontSize={small ? 5 : 6} onReady={setAscii} />}
+    </div>
+  );
+}
 
 function Tile({ name, t }) {
   const data = useSteps(name, false, true);
@@ -46,16 +60,16 @@ function Tile({ name, t }) {
 export function Home({ t }) {
   return (
     <>
-      <section className="hero">
+      <section className={`hero${cutout ? ' with-me' : ''}`}>
         <div className="hero-text">
           <Name />
           <p className="pitch"><span>{t.role}</span> {t.pitch}</p>
+          <div className="pills">
+            <Magnet padding={30} magnetStrength={6}><a className="pill" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a></Magnet>
+            <Magnet padding={30} magnetStrength={6}><a className="pill" href="#projects"><LuLayers aria-hidden="true" />{t.see}</a></Magnet>
+          </div>
         </div>
-        <Portrait size={small ? 96 : 242} />
-        <div className="pills">
-          <Magnet padding={30} magnetStrength={6}><a className="pill" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a></Magnet>
-          <Magnet padding={30} magnetStrength={6}><a className="pill" href="#projects"><LuLayers aria-hidden="true" />{t.see}</a></Magnet>
-        </div>
+        {cutout ? <Me /> : <Portrait size={small ? 96 : 242} />}
       </section>
 
       <div className="strip">
