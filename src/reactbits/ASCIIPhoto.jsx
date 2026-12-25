@@ -191,6 +191,9 @@ export default function ASCIIPhoto({ src, asciiFontSize = 6, blocks = 0.58, tilt
     const frame = now => {
       raf = 0;
       if (!alive || !state.ready) return;
+      // At rest it drifts slowly, so 30 frames a second look the same and cost half.
+      const resting = !reduce && !state.inside && state.hover < 0.01 && state.intro === 0 && !state.ripples.length;
+      if (resting && now - last < 30) { raf = requestAnimationFrame(frame); return; }
       resize();
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;

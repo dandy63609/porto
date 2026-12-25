@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { LuLanguages, LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { LuLanguages, LuMenu, LuX } from 'react-icons/lu';
 import { About, Activities, Home, Projects, Stradio } from './pages.jsx';
 import Certificates from './Certificates.jsx';
 import { Social } from './parts.jsx';
 import Backdrop from './Backdrop.jsx';
+import ThemeSwitch from './ThemeSwitch.jsx';
 import { Theme, startTheme } from './theme.js';
 import { links, text } from './content.js';
 
@@ -32,9 +32,6 @@ export default function App() {
     document.documentElement.lang = lang;
     try { localStorage.setItem('lang', lang); } catch { /* private mode */ }
   }, [lang]);
-  useEffect(() => {
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  }, [lang, page]);
 
   // The new look opens as a circle from the button, where the browser can do that.
   const switchTheme = e => {
@@ -50,10 +47,14 @@ export default function App() {
     const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     document.startViewTransition(change).ready.then(() => document.documentElement.animate(
       { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
-      { duration: 700, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+      { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
     )).catch(() => {});
   };
-  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    // The phone's status bar follows the page, not only the device setting.
+    document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = theme === 'dark' ? '#0b0b0b' : '#f4f8f1'; });
+  }, [theme]);
 
   const first = t.scenarios[part] ? part : 'swing';
   const view = page === 'about' ? <About t={t} part={part} /> : page === 'projects' ? <Projects t={t} />
@@ -73,7 +74,7 @@ export default function App() {
           {Object.entries(t.nav).map(([id, name]) => <a key={id} href={`#${id}`} aria-current={page === id ? 'page' : undefined}>{name}</a>)}
         </nav>
         <div className="tools">
-          <button type="button" aria-label={themeLabel} title={themeLabel} onClick={switchTheme}>{theme === 'dark' ? <LuSun /> : <LuMoon />}</button>
+          <ThemeSwitch dark={theme === 'dark'} label={t.darkMode} title={themeLabel} onClick={switchTheme} />
           <button type="button" aria-label={t.switchTo} title={t.switchTo} onClick={() => setLang(lang === 'en' ? 'id' : 'en')}><LuLanguages /></button>
           <button type="button" className="burger" aria-label={t.menu} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <LuX /> : <LuMenu />}</button>
         </div>

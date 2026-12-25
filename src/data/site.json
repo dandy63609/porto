@@ -1155,7 +1155,8 @@
           "How I used AI",
           "AI wrote most of the code and turned my designs into screens. It also helped with testing and docs. The idea, the look and how the music reacts were decided by us."
         ]
-      ]
+      ],
+      "darkMode": "Dark mode"
     },
     "id": {
       "nav": {
@@ -1344,7 +1345,8 @@
           "Cara saya memakai AI",
           "AI menulis sebagian besar kode dan mengubah desain saya menjadi layar. AI juga membantu pengujian dan dokumentasi. Ide, tampilan, dan cara musiknya bereaksi kami yang menentukan."
         ]
-      ]
+      ],
+      "darkMode": "Mode gelap"
     }
   },
   "cv": "Dandy-Adya-Deswara-CV.pdf"

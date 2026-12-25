@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FaGithub } from 'react-icons/fa6';
+import Curve from './Curve.jsx';
 import CountUp from './reactbits/CountUp.jsx';
 import saved from './data/github.json';
 import { useColors } from './theme.js';
 import { links } from './content.js';
 
 const user = links.github?.split('/').filter(Boolean).pop() || '';
+
+const phone = matchMedia('(max-width: 680px)').matches; // phones show the latest 26 weeks
 
 // Your real GitHub activity. Starts from the saved copy, then asks for today's numbers.
 export default function GithubMap({ t }) {
@@ -37,6 +40,7 @@ export default function GithubMap({ t }) {
     for (let i = 0; i < days.length; i += 7) list.push(days.slice(i, i + 7));
     return list.slice(-53);
   }, [data]);
+  const activity = weeks.slice(phone ? -26 : 0).map(week => week.reduce((sum, level) => sum + (level || 0), 0));
 
   if (!data) return null;
   return (
@@ -45,6 +49,7 @@ export default function GithubMap({ t }) {
       <h2>{t.ghTitle}</h2>
       <p className="map-count"><b><CountUp from={0} to={data.total} duration={1.4} /></b> {t.ghCount}</p>
       <div className="panel map-panel">
+        <Curve values={activity} on={seen} />
         <div className={`weeks${seen ? ' on' : ''}`} role="img" aria-label={`${data.total} ${t.ghCount}`}>
           {weeks.map((week, w) => (
             <span key={w} style={{ '--w': w }}>{week.map((level, d) => <i key={d} style={{ background: level === null ? 'none' : shades[level] }} />)}</span>

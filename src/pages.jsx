@@ -65,7 +65,7 @@ export function Home({ t }) {
           <Name />
           <p className="pitch"><span>{t.role}</span> {t.pitch}</p>
           <div className="pills">
-            <Magnet padding={30} magnetStrength={6}><a className="pill" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a></Magnet>
+            <Magnet padding={30} magnetStrength={6}><a className="pill glow" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a></Magnet>
             <Magnet padding={30} magnetStrength={6}><a className="pill" href="#projects"><LuLayers aria-hidden="true" />{t.see}</a></Magnet>
           </div>
         </div>
@@ -139,7 +139,7 @@ export function About({ t, part }) {
           <Label>01 / {t.storyLabel}</Label><h2>{t.storyTitle}</h2>
           <div className="left"><More href="#activities">{t.actAll}</More></div>
         </div>
-        <ol className="path">{t.story.map(([year, a, b]) => <li key={year + a}><h3>{a} <time>{year}</time></h3><p>{b}</p></li>)}</ol>
+        <ol className="path draws">{t.story.map(([year, a, b]) => <li key={year + a}><h3>{a} <time>{year}</time></h3><p>{b}</p></li>)}</ol>
       </section>
 
       <section className="line two rev">

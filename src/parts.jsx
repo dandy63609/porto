@@ -1,6 +1,6 @@
 // Small shared pieces: the traffic lights, headings, project windows, icons.
 import { FaGithub, FaInstagram, FaLinkedinIn, FaThreads } from 'react-icons/fa6';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { LuArrowRight, LuChevronLeft, LuChevronRight, LuExternalLink, LuFileText, LuHouse, LuMail, LuMessageCircle } from 'react-icons/lu';
 import { SiCplusplus, SiCss, SiDart, SiExpress, SiFastapi, SiFlutter, SiHtml5, SiJavascript, SiNextdotjs, SiNodedotjs, SiPython, SiReact, SiSupabase, SiTypescript } from 'react-icons/si';
 import SpotlightCard from './reactbits/SpotlightCard.jsx';
@@ -20,6 +20,19 @@ export const More = ({ href, children }) => (
   <p className="more"><a href={href}>{children}<LuArrowRight aria-hidden="true" /></a></p>
 );
 
+// Stradio's own picture: start, run, share. The phones wait in one stack and fan out the first time you see them.
+function Phones({ label }) {
+  const box = useRef(null);
+  useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { e.target.classList.add('seen'); watch.disconnect(); }
+    }, { threshold: 0.45 });
+    watch.observe(box.current);
+    return () => watch.disconnect();
+  }, []);
+  return <div className="win-shot phones" ref={box} role="img" aria-label={label}><div>{['start', 'live', 'share'].map(n => <img key={n} src={`./scene/phone-${n}.webp`} alt="" width="420" height="909" />)}</div></div>;
+}
+
 // One project as a small Mac window. `wide` puts the picture beside the text.
 export function ProjectWindow({ project, t, wide }) {
   const { id, image, page, site, repo, tags } = project;
@@ -33,7 +46,7 @@ export function ProjectWindow({ project, t, wide }) {
         {site && <a href={site} aria-label={`${title}, website`}><LuExternalLink /></a>}
         {repo && <a href={repo} aria-label={`${title}, GitHub`}><FaGithub /></a>}
       </div>
-      {image && <img className="win-shot" src={`./media/${image}`} alt={`${title}, screenshot`} width="1200" height="750" loading="lazy" />}
+      {wide && image === 'shot-stradio.webp' ? <Phones label={`${title}, screenshots`} /> : image && <img className="win-shot" src={`./media/${image}`} alt={`${title}, screenshot`} width="1200" height="750" loading="lazy" />}
       <div className="win-body">
         <h3>{to ? <a href={to}>{title}</a> : title}</h3>
         <p>{body}</p>
@@ -48,7 +61,7 @@ export function ProjectWindow({ project, t, wide }) {
 // What I'm looking for, with the two things to do about it.
 export const Contact = ({ t }) => (
   <div className="pills">
-    <a className="pill first" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a>
+    <a className="pill first glow" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a>
     {cv && <a className="pill" href={cv} target="_blank" rel="noreferrer"><LuFileText aria-hidden="true" />{t.cv}</a>}
   </div>
 );
