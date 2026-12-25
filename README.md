@@ -44,5 +44,5 @@ The GitHub graph asks github-contributions-api.jogruber.de for today's numbers. 
 
 ## React Bits
 
-Used: BlurText, TiltedCard, SpotlightCard, LogoLoop, Magnet, CountUp, Dock, ScrollReveal, and ASCIIPhoto (their ASCIIText, changed to draw the hero photo in dark mode). They are in `src/reactbits/`.
+Used: BlurText, TiltedCard, SpotlightCard, LogoLoop, Magnet, CountUp, Dock, and ASCIIPhoto (their ASCIIText, changed to draw the hero photo in dark mode). They are in `src/reactbits/`.
 Their license (`LICENSE.md` there) lets you use them in your own site, but not resell or redistribute the components on their own.

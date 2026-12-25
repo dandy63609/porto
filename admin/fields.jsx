@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { LuArrowDown, LuArrowUp, LuImagePlus, LuPlus, LuTrash2, LuX } from 'react-icons/lu';
-import { readImage, upload } from './api.js';
+import { readImage, upload, uploadPdf } from './api.js';
 
 export function Field({ label, hint, value, onChange, area, ...rest }) {
   const id = useId();
@@ -142,6 +142,7 @@ export function OneImage({ label, hint, value, onChange, name, mode, onError }) 
     setBusy(true);
     try {
       if (mode === 'clear') onChange(await upload(await readImage(file, 900, true), name, true));
+      else if (mode === 'wide') onChange(await upload(await readImage(file, 1200), name));
       else setCanvas(await readImage(file, mode === 'square' ? 2400 : 1000));
       onError('');
     } catch (e) { onError(e.message); }
@@ -163,6 +164,24 @@ export function OneImage({ label, hint, value, onChange, name, mode, onError }) 
       </div>
       {hint && <small>{hint}</small>}
       {canvas && <Crop canvas={canvas} mode={mode} onDone={done} onCancel={() => setCanvas(null)} />}
+    </div>
+  );
+}
+
+export function OnePdf({ label, hint, value, onChange, onError }) {
+  const id = useId();
+  const take = async e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try { onChange(await uploadPdf(file)); onError(''); } catch (err) { onError(err.message); }
+  };
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {value && <p><a href={`/media/${value}`} target="_blank" rel="noreferrer">{value}</a> <button type="button" className="ghost" onClick={() => onChange('')}><LuX />Remove</button></p>}
+      <input id={id} type="file" accept="application/pdf,.pdf" onChange={take} />
+      {hint && <small>{hint}</small>}
     </div>
   );
 }

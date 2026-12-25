@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LuAward, LuCamera, LuCloudUpload, LuExternalLink, LuHeart, LuLayers, LuMilestone, LuType, LuUser } from 'react-icons/lu';
 import { gitPublish, gitStatus, load, save } from './api.js';
-import { Both, Field, ListEditor, ManyImages, OneImage, Rows } from './fields.jsx';
+import { Both, Field, ListEditor, ManyImages, OneImage, OnePdf, Rows } from './fields.jsx';
 
 const two = () => ({ en: '', id: '' });
 const newId = () => `x${Date.now().toString(36)}`;
@@ -22,6 +22,9 @@ function Profile({ data, set, onError }) {
       <OneImage label="Home page photo, without background" mode="clear" name="cutout" value={data.cutout} onChange={cutout => set({ ...data, cutout })} onError={onError}
         hint="Use a PNG with the background removed (remove.bg does this for free). If you remove it, the portrait below is shown instead." />
       <OneImage label="Portrait on the About page" mode="square" name="portrait" value={data.photo} onChange={photo => set({ ...data, photo })} onError={onError} />
+      <OnePdf label="CV" value={data.cv} onChange={cv => set({ ...data, cv })} onError={onError} hint="A PDF. Anyone can open it, so leave out your phone number and home address." />
+      {text('lookTitle', 'What you’re looking for')}
+      {text('lookBody', 'More about that', true)}
       {text('role', 'Who you are')}
       {text('pitch', 'What you’re building')}
       {text('statement', 'Quote on the home page')}
@@ -37,14 +40,17 @@ function Profile({ data, set, onError }) {
   );
 }
 
-const Projects = ({ data, set }) => (
-  <ListEditor list={data.projects} onChange={projects => set({ ...data, projects })} add="Add project" note="The first three show on the home page."
-    blank={() => ({ id: newId(), title: two(), body: two(), kind: two(), tags: [], repo: '', site: '', page: '' })}
+const Projects = ({ data, set, onError }) => (
+  <ListEditor list={data.projects} onChange={projects => set({ ...data, projects })} add="Add project" note="The first five show on the home page. The first one is the large card."
+    blank={() => ({ id: newId(), title: two(), body: two(), role: two(), kind: two(), tags: [], image: '', repo: '', site: '', page: '' })}
     title={p => p.title.en || p.title.id} detail={p => p.kind.en || p.kind.id}>
     {(p, put) => (
       <>
         <Both label="Name" value={p.title} onChange={title => put({ ...p, title })} />
         <Both label="Description" area value={p.body} onChange={body => put({ ...p, body })} />
+        <Both label="What you did" area value={p.role || two()} onChange={role => put({ ...p, role })} />
+        <OneImage label="Screenshot" mode="wide" name={`shot-${p.title.en || 'project'}`} value={p.image} onChange={image => put({ ...p, image })} onError={onError}
+          hint="Wide pictures fit best. Hide private things such as real names and phone numbers first." />
         <Both label="Small label" value={p.kind} onChange={kind => put({ ...p, kind })} />
         <Tags value={p.tags} onChange={tags => put({ ...p, tags })} />
         <div className="grid">
@@ -83,12 +89,13 @@ const Activities = ({ data, set, onError }) => (
 
 const Certificates = ({ data, set, onError }) => (
   <ListEditor list={data.certificates} onChange={certificates => set({ ...data, certificates })} add="Add certificate"
-    blank={() => ({ image: '', type: 'tech', title: '', by: '', date: '' })} title={c => c.title} detail={c => [c.by, c.date].filter(Boolean).join(', ')}>
+    blank={() => ({ image: '', type: 'tech', title: '', by: '', date: '' })} title={c => c.title} detail={c => [c.hidden && 'Hidden', c.by, c.date].filter(Boolean).join(', ')}>
     {(c, put) => (
       <>
         <OneImage label="Certificate" mode="bottom" name={`cert-${c.title || 'new'}`} value={c.image} onChange={image => put({ ...c, image })} onError={onError} />
         <Field label="Title" value={c.title} onChange={title => put({ ...c, title })} />
         <Field label="Given by" value={c.by} onChange={by => put({ ...c, by })} />
+        <label className="check"><input type="checkbox" checked={!c.hidden} onChange={e => put({ ...c, hidden: !e.target.checked })} />Show on the website</label>
         <div className="grid">
           <div className="field"><label htmlFor="cert-type">Type</label>
             <select id="cert-type" value={c.type} onChange={e => put({ ...c, type: e.target.value })}>{TYPES.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></div>
@@ -130,12 +137,12 @@ const About = ({ data, set }) => (
 
 // Every remaining text on the site, found automatically.
 const GROUPS = [
-  ['Home', ['hello', 'see', 'strip', 'workLabel', 'workTitle', 'workIntro', 'all', 'actLabel', 'actTitle', 'actIntro', 'actAll', 'ghTitle', 'ghCount', 'toolsNote']],
+  ['Home', ['hello', 'see', 'strip', 'workLabel', 'workTitle', 'workIntro', 'all', 'actLabel', 'actTitle', 'actIntro', 'actAll', 'ghTitle', 'ghCount', 'toolsNote', 'courtNote', 'cv']],
   ['About', ['bioLabel', 'bioRole', 'bio', 'storyLabel', 'storyTitle', 'teamLabel', 'teamTitle', 'team', 'factsLabel', 'factsTitle', 'hobbyLabel', 'hobbyTitle', 'playMouse', 'playTouch', 'rally', 'best', 'closing']],
-  ['Projects, activities and certificates', ['projectsTitle', 'search', 'none', 'actPage', 'certLabel', 'certIntro', 'types', 'noImage']],
-  ['Stradio', ['labTitle', 'labIntro', 'labNote', 'stradioTitle', 'stradioIntro', 'tiles', 'pathTitle', 'path', 'mapTitle', 'mapCount', 'mapNote', 'lower', 'scenarios']]
+  ['Projects, activities and certificates', ['projectsTitle', 'myPart', 'visit', 'search', 'none', 'actPage', 'certLabel', 'certIntro', 'types', 'noImage']],
+  ['Stradio', ['stTitle', 'stLead', 'stFacts', 'openLab', 'labTitle', 'labIntro', 'labNote', 'stradioTitle', 'stradioIntro', 'tiles', 'pathTitle', 'path', 'mapTitle', 'mapCount', 'mapNote', 'lower', 'scenarios']]
 ];
-const ELSEWHERE = ['role', 'pitch', 'statement'];
+const ELSEWHERE = ['role', 'pitch', 'statement', 'lookTitle', 'lookBody'];
 const words = key => key.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
 
 function Texts({ data, set }) {

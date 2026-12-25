@@ -16,8 +16,8 @@
         "id": "Stradio"
       },
       "body": {
-        "en": "An Android app that reads the phone’s motion sensor and matches the music to your running pace.",
-        "id": "Aplikasi Android yang membaca sensor gerak ponsel dan menyesuaikan musik dengan tempo larimu."
+        "en": "A running app that plays a beat for every step and brings in the music when you speed up. It only needs the phone’s motion sensor.",
+        "id": "Aplikasi lari yang memainkan ketukan di setiap langkah dan memasukkan musik saat kamu makin cepat. Cukup dengan sensor gerak ponsel."
       },
       "kind": {
         "en": "Team project",
@@ -30,8 +30,71 @@
         "Audio"
       ],
       "repo": "https://github.com/dandy63609/stradio_app",
+      "site": "https://stradio.dandy-adya2006.workers.dev",
+      "page": "stradio",
+      "image": "shot-stradio.webp",
+      "role": {
+        "en": "The core idea, the design, and planning how the music plays.",
+        "id": "Ide utama, desain, dan perencanaan cara musiknya dimainkan."
+      }
+    },
+    {
+      "id": "martinosbot",
+      "title": {
+        "en": "Martinos Kos Bot",
+        "id": "Martinos Kos Bot"
+      },
+      "body": {
+        "en": "A WhatsApp bot that collects electricity payments for a boarding house and answers in everyday Javanese. The admin approves each payment in the chat and sees the month in a dashboard.",
+        "id": "Bot WhatsApp yang mengurus pembayaran listrik sebuah kos dan menjawab dalam bahasa Jawa sehari-hari. Admin menyetujui pembayaran di chat dan melihat rekap bulanan di dasbor."
+      },
+      "kind": {
+        "en": "Team project",
+        "id": "Proyek tim"
+      },
+      "tags": [
+        "Node.js",
+        "WhatsApp",
+        "Supabase",
+        "LLM"
+      ],
+      "repo": "https://github.com/dandy63609/Dormitory-chatbot-monthly-payment",
       "site": "",
-      "page": "stradio"
+      "page": "",
+      "image": "shot-martinos-bot.webp",
+      "role": {
+        "en": "Electricity bills, proof of payment, and telling tenants and the admin apart.",
+        "id": "Tagihan listrik, bukti bayar, dan pembedaan antara penghuni dan admin."
+      }
+    },
+    {
+      "id": "buzzer",
+      "title": {
+        "en": "Lacak Buzzer",
+        "id": "Lacak Buzzer"
+      },
+      "body": {
+        "en": "Checks how an X account behaves, like repeated messages, hashtags and posting rhythm, and gives a 0 to 100 risk score for coordinated posting.",
+        "id": "Memeriksa perilaku akun X, seperti pesan berulang, tagar, dan ritme posting, lalu memberi skor risiko 0 sampai 100 untuk posting terkoordinasi."
+      },
+      "kind": {
+        "en": "Team project",
+        "id": "Proyek tim"
+      },
+      "tags": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Firestore"
+      ],
+      "repo": "https://github.com/Yogs4R/lacak-buzzer",
+      "site": "https://lacakbuzzer.web.id",
+      "page": "",
+      "image": "shot-lacak-buzzer.webp",
+      "role": {
+        "en": "The backend, and the bot that answers on X.",
+        "id": "Backend dan bot yang menjawab di X."
+      }
     },
     {
       "id": "reffband",
@@ -55,7 +118,12 @@
       ],
       "repo": "https://github.com/dandy63609/panggung-lokal",
       "site": "https://reffband.studio",
-      "page": ""
+      "page": "",
+      "image": "shot-reffband.webp",
+      "role": {
+        "en": "UI and UX, choosing the features, and now sales.",
+        "id": "UI dan UX, menentukan fitur, dan sekarang penjualan."
+      }
     },
     {
       "id": "law",
@@ -77,66 +145,23 @@
         "Supabase"
       ],
       "repo": "https://github.com/dandy63609/legit_2",
-      "site": "",
-      "page": ""
+      "site": "https://legit-2.dandy-adya2006.workers.dev",
+      "page": "",
+      "image": "shot-legit.webp",
+      "role": {
+        "en": "Full-stack developer. I check that each goal can be built, and built well.",
+        "id": "Full-stack developer. Saya memastikan setiap tujuan bisa dibangun, dan dibangun dengan benar."
+      }
     },
     {
-      "id": "buzzer",
-      "title": {
-        "en": "Lacak Buzzer",
-        "id": "Lacak Buzzer"
-      },
-      "body": {
-        "en": "Checks how an X account behaves, like repeated messages, hashtags and posting rhythm, and gives a 0 to 100 risk score for coordinated posting. I worked on the backend.",
-        "id": "Memeriksa perilaku akun X, seperti pesan berulang, tagar, dan ritme posting, lalu memberi skor risiko 0 sampai 100 untuk posting terkoordinasi. Saya mengerjakan backend."
-      },
-      "kind": {
-        "en": "Team project",
-        "id": "Proyek tim"
-      },
-      "tags": [
-        "Python",
-        "FastAPI",
-        "React",
-        "Firestore"
-      ],
-      "repo": "https://github.com/Yogs4R/lacak-buzzer",
-      "site": "https://lacakbuzzer.web.id",
-      "page": ""
-    },
-    {
-      "id": "martinos-bot",
-      "title": {
-        "en": "Martinos Kos Bot",
-        "id": "Martinos Kos Bot"
-      },
-      "body": {
-        "en": "A WhatsApp bot for a boarding house. Tenants check their electricity bill and send proof of payment, and the admin approves it in the same chat.",
-        "id": "Bot WhatsApp untuk sebuah kos. Penghuni mengecek tagihan listrik dan mengirim bukti bayar, lalu admin menyetujuinya di chat yang sama."
-      },
-      "kind": {
-        "en": "Team project",
-        "id": "Proyek tim"
-      },
-      "tags": [
-        "Node.js",
-        "WhatsApp",
-        "Supabase",
-        "LLM"
-      ],
-      "repo": "https://github.com/dandy63609/Dormitory-chatbot-monthly-payment",
-      "site": "",
-      "page": ""
-    },
-    {
-      "id": "martinos-os",
+      "id": "martinosos",
       "title": {
         "en": "Kos Martinos OS",
         "id": "Kos Martinos OS"
       },
       "body": {
-        "en": "The admin dashboard beside the bot. It shows every room and who has or hasn’t paid for electricity this month.",
-        "id": "Dasbor admin pendamping bot. Menampilkan setiap kamar dan siapa yang sudah atau belum membayar listrik bulan ini."
+        "en": "The admin dashboard for the Martinos Kos bot. It shows every room and who has or hasn’t paid for electricity this month.",
+        "id": "Dasbor admin untuk bot Martinos Kos. Menampilkan setiap kamar dan siapa yang sudah atau belum membayar listrik bulan ini."
       },
       "kind": {
         "en": "Dashboard",
@@ -149,31 +174,68 @@
       ],
       "repo": "https://github.com/dandy63609/dormitory-admin-dashboard",
       "site": "",
-      "page": ""
+      "page": "",
+      "image": "shot-kos-martinos-os.webp",
+      "role": {
+        "en": "Built it myself. The names in the picture are made up.",
+        "id": "Saya buat sendiri. Nama di gambar hanya contoh."
+      }
     },
     {
-      "id": "karirku",
+      "id": "steplab",
       "title": {
-        "en": "KarirKu",
-        "id": "KarirKu"
+        "en": "Step detection experiment",
+        "id": "Eksperimen deteksi langkah"
       },
       "body": {
-        "en": "Helps job seekers prepare: several CVs, job listings that fit, and a tracker for every application. I built the part that collects the listings from job boards.",
-        "id": "Membantu pencari kerja bersiap: beberapa CV, lowongan yang cocok, dan pelacak lamaran. Saya membuat bagian yang mengumpulkan lowongan dari situs kerja."
+        "en": "The research before Stradio. A recording app and a comparison of four ways to count steps. You can try all four here.",
+        "id": "Riset sebelum Stradio. Aplikasi perekam dan perbandingan empat cara menghitung langkah. Keempatnya bisa kamu coba di sini."
       },
       "kind": {
-        "en": "Team project",
-        "id": "Proyek tim"
+        "en": "Research",
+        "id": "Riset"
       },
       "tags": [
-        "Node.js",
-        "Express",
-        "Prisma",
-        "Web scraping"
+        "Flutter",
+        "Dart",
+        "Sensors"
       ],
-      "repo": "https://github.com/Syalomita123/Karirku",
+      "repo": "https://github.com/dandy63609/smartphone-step-detection-experiment",
       "site": "",
-      "page": ""
+      "page": "stradio-lab",
+      "image": "shot-step-lab.webp",
+      "role": {
+        "en": "",
+        "id": ""
+      }
+    },
+    {
+      "id": "stradioweb",
+      "title": {
+        "en": "Stradio website",
+        "id": "Situs web Stradio"
+      },
+      "body": {
+        "en": "The landing page for Stradio. A runner moves frame by frame as you scroll, with the app’s music playing.",
+        "id": "Halaman promosi Stradio. Seorang pelari bergerak bingkai demi bingkai saat kamu menggulir, diiringi musik aplikasinya."
+      },
+      "kind": {
+        "en": "Website",
+        "id": "Website"
+      },
+      "tags": [
+        "React",
+        "GSAP",
+        "Tailwind CSS"
+      ],
+      "repo": "https://github.com/dandy63609/stradio_web",
+      "site": "https://stradio.dandy-adya2006.workers.dev",
+      "page": "",
+      "image": "shot-stradio-website.webp",
+      "role": {
+        "en": "",
+        "id": ""
+      }
     },
     {
       "id": "sundaynese",
@@ -197,76 +259,12 @@
       ],
       "repo": "https://github.com/dandy63609/Sundaynese",
       "site": "",
-      "page": ""
-    },
-    {
-      "id": "stradio-web",
-      "title": {
-        "en": "Stradio website",
-        "id": "Situs web Stradio"
-      },
-      "body": {
-        "en": "The landing page for Stradio. A runner moves frame by frame as you scroll, with the app’s music playing.",
-        "id": "Halaman promosi Stradio. Seorang pelari bergerak bingkai demi bingkai saat kamu menggulir, diiringi musik aplikasinya."
-      },
-      "kind": {
-        "en": "Website",
-        "id": "Website"
-      },
-      "tags": [
-        "React",
-        "GSAP",
-        "Tailwind CSS"
-      ],
-      "repo": "https://github.com/dandy63609/stradio_web",
-      "site": "",
-      "page": ""
-    },
-    {
-      "id": "step-lab",
-      "title": {
-        "en": "Step detection experiment",
-        "id": "Eksperimen deteksi langkah"
-      },
-      "body": {
-        "en": "The research app before Stradio. It records the phone’s motion sensor and compares ways of counting steps, with the phone in the hand or in a pocket.",
-        "id": "Aplikasi riset sebelum Stradio. Merekam sensor gerak ponsel dan membandingkan cara menghitung langkah, dengan ponsel di tangan atau di saku."
-      },
-      "kind": {
-        "en": "Research",
-        "id": "Riset"
-      },
-      "tags": [
-        "Flutter",
-        "Dart",
-        "Sensors"
-      ],
-      "repo": "https://github.com/dandy63609/smartphone-step-detection-experiment",
-      "site": "",
-      "page": ""
-    },
-    {
-      "id": "reffband-zine",
-      "title": {
-        "en": "Reffband, first version",
-        "id": "Reffband, versi pertama"
-      },
-      "body": {
-        "en": "The first Reffband prototype, where each band’s press kit opens like a folded paper booklet in 3D.",
-        "id": "Prototipe pertama Reffband. Profil tiap band terbuka seperti buklet kertas lipat dalam 3D."
-      },
-      "kind": {
-        "en": "Prototype",
-        "id": "Prototipe"
-      },
-      "tags": [
-        "Next.js",
-        "TypeScript",
-        "Framer Motion"
-      ],
-      "repo": "https://github.com/dandy63609/Reffband_ver1",
-      "site": "",
-      "page": ""
+      "page": "",
+      "image": "shot-sundaynese.webp",
+      "role": {
+        "en": "",
+        "id": ""
+      }
     },
     {
       "id": "porto",
@@ -290,7 +288,69 @@
       ],
       "repo": "https://github.com/dandy63609/porto",
       "site": "",
-      "page": ""
+      "page": "",
+      "image": "shot-portfolio.webp",
+      "role": {
+        "en": "",
+        "id": ""
+      }
+    },
+    {
+      "id": "reffbandzine",
+      "title": {
+        "en": "Reffband, first version",
+        "id": "Reffband, versi pertama"
+      },
+      "body": {
+        "en": "The first Reffband prototype, where each band’s press kit opens like a folded paper booklet in 3D.",
+        "id": "Prototipe pertama Reffband. Profil tiap band terbuka seperti buklet kertas lipat dalam 3D."
+      },
+      "kind": {
+        "en": "Prototype",
+        "id": "Prototipe"
+      },
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Framer Motion"
+      ],
+      "repo": "https://github.com/dandy63609/Reffband_ver1",
+      "site": "",
+      "page": "",
+      "image": "shot-reffband-first.webp",
+      "role": {
+        "en": "",
+        "id": ""
+      }
+    },
+    {
+      "id": "karirku",
+      "title": {
+        "en": "KarirKu",
+        "id": "KarirKu"
+      },
+      "body": {
+        "en": "Helps job seekers prepare: several CVs, job listings that fit, and a tracker for every application.",
+        "id": "Membantu pencari kerja bersiap: beberapa CV, lowongan yang cocok, dan pelacak lamaran."
+      },
+      "kind": {
+        "en": "Team project",
+        "id": "Proyek tim"
+      },
+      "tags": [
+        "Node.js",
+        "Express",
+        "Prisma",
+        "Web scraping"
+      ],
+      "repo": "https://github.com/Syalomita123/Karirku",
+      "site": "",
+      "page": "",
+      "image": "",
+      "role": {
+        "en": "Collecting the listings from job boards.",
+        "id": "Mengumpulkan lowongan dari situs kerja."
+      }
     },
     {
       "id": "collab",
@@ -313,7 +373,12 @@
       ],
       "repo": "",
       "site": "",
-      "page": ""
+      "page": "",
+      "image": "",
+      "role": {
+        "en": "",
+        "id": ""
+      }
     },
     {
       "id": "kos",
@@ -336,7 +401,12 @@
       ],
       "repo": "",
       "site": "",
-      "page": ""
+      "page": "",
+      "image": "",
+      "role": {
+        "en": "",
+        "id": ""
+      }
     }
   ],
   "activities": [
@@ -507,18 +577,18 @@
         "id": "EF Grand Wisata"
       },
       "body": {
-        "en": "One semester at English First. In May 2025 I scored C1 Advanced on the EF SET, strongest in reading.",
+        "en": "One semester at English First. In May 2025 I reached C1 Advanced on the EF SET, strongest in reading.",
         "id": "Satu semester di English First. Pada Mei 2025 saya meraih C1 Advanced di EF SET, dengan nilai tertinggi di membaca."
       },
       "numbers": [
         {
           "value": {
-            "en": "61",
-            "id": "61"
+            "en": "C1",
+            "id": "C1"
           },
           "label": {
-            "en": "out of 100 on EF SET",
-            "id": "dari 100 di EF SET"
+            "en": "Advanced on EF SET",
+            "id": "Advanced di EF SET"
           }
         }
       ],
@@ -529,7 +599,7 @@
   ],
   "certificates": [
     {
-      "image": "cert-digivathon.jpg",
+      "image": "digivathon-1.jpg",
       "type": "award",
       "title": "3rd place, business plan competition",
       "by": "DIGIVATHON, Universitas Pendidikan Indonesia",
@@ -552,8 +622,8 @@
     {
       "image": "cert-efset.jpg",
       "type": "award",
-      "title": "English C1 Advanced, 61 out of 100",
-      "by": "EF SET",
+      "title": "EF SET C1",
+      "by": "English test, EF Standard English Test",
       "date": "2025-05"
     },
     {
@@ -582,14 +652,16 @@
       "type": "tech",
       "title": "Develop a Company Website with Wix",
       "by": "Coursera Project Network",
-      "date": "2025-09"
+      "date": "2025-09",
+      "hidden": true
     },
     {
       "image": "cert-scratch.jpg",
       "type": "tech",
       "title": "Basic Game Development using Scratch",
       "by": "Coursera Project Network",
-      "date": "2025-09"
+      "date": "2025-09",
+      "hidden": true
     },
     {
       "image": "cert-excel.jpg",
@@ -603,7 +675,8 @@
       "type": "skill",
       "title": "Engaging Presentations with Mentimeter",
       "by": "Coursera Project Network",
-      "date": "2025-09"
+      "date": "2025-09",
+      "hidden": true
     },
     {
       "image": "cert-blueocean.jpg",
@@ -781,12 +854,22 @@
     },
     {
       "label": {
-        "en": "Code",
-        "id": "Kode"
+        "en": "Languages I code in",
+        "id": "Bahasa pemrograman"
       },
       "value": {
         "en": "Python, JavaScript, Node.js, HTML, CSS, C++, learning Flutter",
         "id": "Python, JavaScript, Node.js, HTML, CSS, C++, sedang belajar Flutter"
+      }
+    },
+    {
+      "label": {
+        "en": "In my projects",
+        "id": "Di proyek saya"
+      },
+      "value": {
+        "en": "React, Next.js, TypeScript, FastAPI, Express, Supabase",
+        "id": "React, Next.js, TypeScript, FastAPI, Express, Supabase"
       }
     },
     {
@@ -797,6 +880,16 @@
       "value": {
         "en": "Canva, CapCut, Photoshop, Excel",
         "id": "Canva, CapCut, Photoshop, Excel"
+      }
+    },
+    {
+      "label": {
+        "en": "Available",
+        "id": "Tersedia"
+      },
+      "value": {
+        "en": "Now, part-time",
+        "id": "Sekarang, paruh waktu"
       }
     }
   ],
@@ -891,14 +984,15 @@
       "see": "See projects",
       "strip": [
         "Automation",
-        "Machine learning",
-        "Creative systems",
+        "WhatsApp bots",
+        "Motion sensors",
+        "Full-stack web",
         "Android apps",
         "Business plans"
       ],
       "workLabel": "Selected work",
       "workTitle": "Things I’m building",
-      "workIntro": "Team projects from university, a competition, and an app for runners.",
+      "workIntro": "Team projects that automate something, measure something, or help people find each other.",
       "all": "All projects",
       "projectsTitle": "All projects",
       "search": "Search projects",
@@ -916,7 +1010,7 @@
       "steps": "counted",
       "falseSteps": "false",
       "missedSteps": "missed",
-      "openLab": "Open the step lab",
+      "openLab": "Try the step lab",
       "mapTitle": "Step map",
       "mapCount": "steps in 12 seconds of",
       "less": "Soft",
@@ -929,7 +1023,7 @@
         "jog": "slow jogging"
       },
       "statement": "I would rather get one thing accurate than ten things almost working.",
-      "toolsNote": "The languages and tools I know, plus Flutter and Dart, which I’m learning by building Stradio.",
+      "toolsNote": "The languages I code in, and the tools my team projects are built with. I’m learning Flutter and Dart by building Stradio.",
       "bioLabel": "Biography",
       "bioRole": [
         "Information systems student",
@@ -1035,7 +1129,33 @@
       "best": "Best",
       "courtLabel": "A tennis court with a rally going on. Use the arrow keys to play.",
       "toLight": "Switch to light mode",
-      "toDark": "Switch to dark mode"
+      "toDark": "Switch to dark mode",
+      "myPart": "My part",
+      "visit": "Visit website",
+      "lookTitle": "I’m looking for an internship.",
+      "lookBody": "I can start now, part-time, next to my studies. I’m also open to paid freelance projects, and to teammates for competitions.",
+      "cv": "See my CV",
+      "courtNote": "I play tennis. Try a rally",
+      "stTitle": "Stradio",
+      "stLead": "Stradio is a running app that plays a beat for every step you take. Speed up and the music joins in, slow down and it leaves. It uses only the phone’s motion sensor, so you don’t need a watch.",
+      "stFacts": [
+        [
+          "My part",
+          "The core idea, the design, and planning how the music plays."
+        ],
+        [
+          "The team",
+          "Me, Ridwan (Yogs4R) on code, and Dhani (DDHANNi) on music."
+        ],
+        [
+          "How far along",
+          "The Android test version works (0.1.10, December 2026). The iPhone version is being tested. It isn’t in an app store yet."
+        ],
+        [
+          "How I used AI",
+          "AI wrote most of the code and turned my designs into screens. It also helped with testing and docs. The idea, the look and how the music reacts were decided by us."
+        ]
+      ]
     },
     "id": {
       "nav": {
@@ -1053,14 +1173,15 @@
       "see": "Lihat proyek",
       "strip": [
         "Otomasi",
-        "Machine learning",
-        "Sistem kreatif",
+        "Bot WhatsApp",
+        "Sensor gerak",
+        "Web full-stack",
         "Aplikasi Android",
         "Rencana bisnis"
       ],
       "workLabel": "Karya pilihan",
       "workTitle": "Yang sedang saya buat",
-      "workIntro": "Proyek tim dari kampus, satu lomba, dan satu aplikasi untuk pelari.",
+      "workIntro": "Proyek tim yang mengotomasi, mengukur, atau mempertemukan orang.",
       "all": "Semua proyek",
       "projectsTitle": "Semua proyek",
       "search": "Cari proyek",
@@ -1078,7 +1199,7 @@
       "steps": "terhitung",
       "falseSteps": "palsu",
       "missedSteps": "terlewat",
-      "openLab": "Buka lab langkah",
+      "openLab": "Coba lab langkah",
       "mapTitle": "Peta langkah",
       "mapCount": "langkah dalam 12 detik",
       "less": "Pelan",
@@ -1091,7 +1212,7 @@
         "jog": "lari pelan"
       },
       "statement": "Saya lebih memilih satu hal yang akurat daripada sepuluh hal yang hampir jadi.",
-      "toolsNote": "Bahasa dan alat yang saya kuasai, ditambah Flutter dan Dart yang saya pelajari sambil membuat Stradio.",
+      "toolsNote": "Bahasa pemrograman saya dan alat yang dipakai di proyek tim. Flutter dan Dart saya pelajari sambil membuat Stradio.",
       "bioLabel": "Biografi",
       "bioRole": [
         "Mahasiswa Sistem Informasi",
@@ -1197,7 +1318,34 @@
       "best": "Terbaik",
       "courtLabel": "Lapangan tenis dengan reli yang sedang berjalan. Pakai tombol panah untuk bermain.",
       "toLight": "Ganti ke mode terang",
-      "toDark": "Ganti ke mode gelap"
+      "toDark": "Ganti ke mode gelap",
+      "myPart": "Peran saya",
+      "visit": "Buka website",
+      "lookTitle": "Saya mencari tempat magang.",
+      "lookBody": "Saya bisa mulai sekarang, paruh waktu, sambil kuliah. Saya juga terbuka untuk proyek freelance berbayar dan rekan tim lomba.",
+      "cv": "Lihat CV saya",
+      "courtNote": "Saya main tenis. Coba satu reli",
+      "stTitle": "Stradio",
+      "stLead": "Stradio adalah aplikasi lari yang memainkan ketukan di setiap langkahmu. Makin cepat, musiknya masuk. Melambat, musiknya pergi. Cukup dengan sensor gerak ponsel, tanpa jam tangan.",
+      "stFacts": [
+        [
+          "Peran saya",
+          "Ide utama, desain, dan perencanaan cara musiknya dimainkan."
+        ],
+        [
+          "Tim",
+          "Saya, Ridwan (Yogs4R) di kode, dan Dhani (DDHANNi) di musik."
+        ],
+        [
+          "Sejauh mana",
+          "Versi uji Android sudah berjalan (0.1.10, Desember 2026). Versi iPhone sedang diuji. Belum ada di toko aplikasi."
+        ],
+        [
+          "Cara saya memakai AI",
+          "AI menulis sebagian besar kode dan mengubah desain saya menjadi layar. AI juga membantu pengujian dan dokumentasi. Ide, tampilan, dan cara musiknya bereaksi kami yang menentukan."
+        ]
+      ]
     }
-  }
+  },
+  "cv": "Dandy-Adya-Deswara-CV.pdf"
 }

@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
-import { LuLayers, LuMessageCircle, LuSearch } from 'react-icons/lu';
+import { LuArrowRight, LuExternalLink, LuLayers, LuMessageCircle, LuSearch } from 'react-icons/lu';
+import { FaGithub } from 'react-icons/fa6';
 import BlurText from './reactbits/BlurText.jsx';
 import TiltedCard from './reactbits/TiltedCard.jsx';
 import LogoLoop from './reactbits/LogoLoop.jsx';
 import Magnet from './reactbits/Magnet.jsx';
 import ASCIIPhoto from './reactbits/ASCIIPhoto.jsx';
-import ScrollReveal from './reactbits/ScrollReveal.jsx';
 import StepTrace, { useSteps } from './StepTrace.jsx';
 import StepLab from './StepLab.jsx';
 import StepMap from './StepMap.jsx';
 import GithubMap from './GithubMap.jsx';
 import Hobbies, { BouncingBall } from './Hobbies.jsx';
-import { Crumb, Gallery, Label, More, ProjectWindow, ToolDock, hello } from './parts.jsx';
+import { Contact, Crumb, Gallery, Label, More, ProjectWindow, ToolDock, hello } from './parts.jsx';
 import { activities, cutout, photo, projects } from './content.js';
 import { useTheme } from './theme.js';
 
@@ -70,6 +70,7 @@ export function Home({ t }) {
           </div>
         </div>
         {cutout ? <Me /> : <Portrait size={small ? 96 : 242} />}
+        <a className="court-note" href="#about-hobbies">{t.courtNote}<LuArrowRight aria-hidden="true" /></a>
       </section>
 
       <div className="strip">
@@ -81,7 +82,7 @@ export function Home({ t }) {
           <div><Label>01 / {t.workLabel}</Label><h2>{t.workTitle}</h2></div>
           <p>{t.workIntro}</p>
         </div>
-        <div className="wins">{projects.slice(0, 3).map(p => <ProjectWindow key={p.id} project={p} t={t} />)}</div>
+        <div className="wins picked">{projects.slice(0, 5).map((p, i) => <ProjectWindow key={p.id} project={p} t={t} wide={i === 0 && Boolean(p.image)} />)}</div>
         <More href="#projects">{t.all}</More>
       </section>
 
@@ -110,11 +111,18 @@ export function Home({ t }) {
         <ToolDock />
         <p className="mono-note">{t.toolsNote}</p>
       </section>
+
+      <section className="line center looking">
+        <h2>{t.lookTitle}</h2>
+        <p>{t.lookBody}</p>
+        <Contact t={t} />
+      </section>
     </>
   );
 }
 
-export function About({ t }) {
+export function About({ t, part }) {
+  useEffect(() => { if (part) document.getElementById(part)?.scrollIntoView(); }, [part]);
   return (
     <>
       <section className="bio">
@@ -146,9 +154,10 @@ export function About({ t }) {
 
       <Hobbies t={t} />
 
-      <section className="line center closing">
-        <ScrollReveal baseOpacity={0.12} baseRotation={0} blurStrength={8} wordAnimationEnd="bottom 80%">{t.closing}</ScrollReveal>
-        <a className="pill" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a>
+      <section className="line center looking">
+        <h2>{t.closing}</h2>
+        <p>{t.lookTitle} {t.lookBody}</p>
+        <Contact t={t} />
       </section>
     </>
   );
@@ -170,12 +179,25 @@ export function Projects({ t }) {
   );
 }
 
-export function Stradio({ t, first }) {
+export function Stradio({ t, first, part }) {
+  useEffect(() => { if (part) document.getElementById('lab')?.scrollIntoView(); }, [part]);
+  const { image, site, repo } = projects.find(p => p.page === 'stradio') || {};
   return (
     <>
     <section className="page">
-      <Crumb t={t} here="Stradio" />
-      <h1>{t.labTitle}</h1>
+      <Crumb t={t} here={t.stTitle} />
+      <h1>{t.stTitle}</h1>
+      <p className="lead">{t.stLead}</p>
+      <div className="pills">
+        <a className="pill first" href="#stradio-lab">{t.openLab}<LuArrowRight aria-hidden="true" /></a>
+        {site && <a className="pill" href={site}><LuExternalLink aria-hidden="true" />{t.visit}</a>}
+        {repo && <a className="pill" href={repo}><FaGithub aria-hidden="true" />GitHub</a>}
+      </div>
+      {image && <img className="big-shot" src={`./media/${image}`} alt={t.stTitle} width="1200" height="750" />}
+      <dl className="about-app">{t.stFacts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+    <section className="line" id="lab">
+      <h2>{t.labTitle}</h2>
       <p>{t.labIntro}</p>
       <div className="panel lab-panel"><StepLab key={first} t={t} first={first} /></div>
     </section>

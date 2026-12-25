@@ -1,12 +1,12 @@
 // Small shared pieces: the traffic lights, headings, project windows, icons.
 import { FaGithub, FaInstagram, FaLinkedinIn, FaThreads } from 'react-icons/fa6';
 import { useRef } from 'react';
-import { LuArrowRight, LuChevronLeft, LuChevronRight, LuExternalLink, LuHouse, LuMail } from 'react-icons/lu';
-import { SiCplusplus, SiCss, SiDart, SiFlutter, SiHtml5, SiJavascript, SiNodedotjs, SiPython } from 'react-icons/si';
+import { LuArrowRight, LuChevronLeft, LuChevronRight, LuExternalLink, LuFileText, LuHouse, LuMail, LuMessageCircle } from 'react-icons/lu';
+import { SiCplusplus, SiCss, SiDart, SiExpress, SiFastapi, SiFlutter, SiHtml5, SiJavascript, SiNextdotjs, SiNodedotjs, SiPython, SiReact, SiSupabase, SiTypescript } from 'react-icons/si';
 import SpotlightCard from './reactbits/SpotlightCard.jsx';
 import Dock from './reactbits/Dock.jsx';
 import { useColors, useTheme } from './theme.js';
-import { links } from './content.js';
+import { cv, links } from './content.js';
 
 export const Lights = () => <span className="lights" aria-hidden="true"><i /><i /><i /></span>;
 
@@ -20,35 +20,55 @@ export const More = ({ href, children }) => (
   <p className="more"><a href={href}>{children}<LuArrowRight aria-hidden="true" /></a></p>
 );
 
-export function ProjectWindow({ project, t }) {
-  const [title, body, kind] = t.items[project.id];
+// One project as a small Mac window. `wide` puts the picture beside the text.
+export function ProjectWindow({ project, t, wide }) {
+  const { id, image, page, site, repo, tags } = project;
+  const [title, body, kind, role] = t.items[id];
+  const to = page ? `#${page}` : site || repo;
   return (
-    <SpotlightCard className="win" theme={useTheme()} spotlightColor={useColors().light} intensity={0.1} spotlightSize={260} borderGlow={0.5}>
+    <SpotlightCard className={`win${wide ? ' wide' : ''}`} theme={useTheme()} spotlightColor={useColors().light} intensity={0.1} spotlightSize={260} borderGlow={0.5}>
       <div className="win-bar">
         <Lights />
         <span>{kind}</span>
-        {project.site && <a href={project.site} aria-label={`${title}, website`}><LuExternalLink /></a>}
-        {project.repo && <a href={project.repo} aria-label={`${title}, GitHub`}><FaGithub /></a>}
+        {site && <a href={site} aria-label={`${title}, website`}><LuExternalLink /></a>}
+        {repo && <a href={repo} aria-label={`${title}, GitHub`}><FaGithub /></a>}
       </div>
+      {image && <img className="win-shot" src={`./media/${image}`} alt={`${title}, screenshot`} width="1200" height="750" loading="lazy" />}
       <div className="win-body">
-        <h3>{project.page ? <a href={`#${project.page}`}>{title}</a> : title}</h3>
+        <h3>{to ? <a href={to}>{title}</a> : title}</h3>
         <p>{body}</p>
-        <ul className="tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+        {role && <p className="my-part"><b>{t.myPart}</b> {role}</p>}
+        <ul className="tags">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+        {page && <a className="pill go" href="#stradio-lab">{t.openLab}<LuArrowRight aria-hidden="true" /></a>}
       </div>
     </SpotlightCard>
   );
 }
 
-const TOOLS = [
-  ['Python', SiPython], ['JavaScript', SiJavascript], ['Node.js', SiNodedotjs], ['HTML', SiHtml5],
-  ['CSS', SiCss], ['C++', SiCplusplus], ['Flutter', SiFlutter], ['Dart', SiDart]
-];
-
-export const ToolDock = () => (
-  <div className="dock-space">
-    <Dock theme={useTheme()} items={TOOLS.map(([label, Icon]) => ({ label, icon: <Icon /> }))} baseItemSize={46} magnification={70} distance={150} panelHeight={64} gap={8} />
+// What I'm looking for, with the two things to do about it.
+export const Contact = ({ t }) => (
+  <div className="pills">
+    <a className="pill first" href={hello}><LuMessageCircle aria-hidden="true" />{t.hello}</a>
+    {cv && <a className="pill" href={cv} target="_blank" rel="noreferrer"><LuFileText aria-hidden="true" />{t.cv}</a>}
   </div>
 );
+
+const TOOLS = [
+  ['Python', SiPython], ['JavaScript', SiJavascript], ['Node.js', SiNodedotjs], ['HTML', SiHtml5],
+  ['CSS', SiCss], ['C++', SiCplusplus], ['React', SiReact], ['Next.js', SiNextdotjs], ['TypeScript', SiTypescript],
+  ['FastAPI', SiFastapi], ['Express', SiExpress], ['Supabase', SiSupabase], ['Flutter', SiFlutter], ['Dart', SiDart]
+];
+
+// One row of tools, or two on a phone so the icons stay readable.
+const ROWS = matchMedia('(max-width: 680px)').matches ? [TOOLS.slice(0, 7), TOOLS.slice(7)] : [TOOLS];
+export const ToolDock = () => {
+  const theme = useTheme();
+  return ROWS.map(row => (
+    <div className="dock-space" key={row[0][0]}>
+      <Dock theme={theme} items={row.map(([label, Icon]) => ({ label, icon: <Icon /> }))} baseItemSize={46} magnification={70} distance={150} panelHeight={64} gap={8} />
+    </div>
+  ));
+};
 
 export function Social() {
   const list = [['GitHub', FaGithub, links.github], ['LinkedIn', FaLinkedinIn, links.linkedin], ['Instagram', FaInstagram, links.instagram], ['Threads', FaThreads, links.threads], ['Email', LuMail, links.email && `mailto:${links.email}`]];

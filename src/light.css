@@ -48,8 +48,8 @@
 [data-theme=light] .hero-text::before { content: ''; position: absolute; inset: -60px -70px -20px -90px; z-index: -1; background: radial-gradient(closest-side, #fffef5d9, #fffef599 55%, #fffef500); }
 [data-theme=light] .hero { position: relative; z-index: 0; }
 [data-theme=light] .pill { background: linear-gradient(#ffffff, #eef6ec); color: #14401f; } [data-theme=light] .pill:hover { filter: none; background: #fff; }
-[data-theme=light] .pills > :first-child .pill, [data-theme=light] .closing .pill { background: linear-gradient(#1d5a36, #0f3a20); color: #fff; box-shadow: inset 0 1px 0 #ffffff40, 0 18px 34px -16px #0f3a20b3; }
-[data-theme=light] .pills > :first-child .pill:hover, [data-theme=light] .closing .pill:hover { background: #1d5a36; }
+[data-theme=light] .pills > :first-child .pill, [data-theme=light] .pill.first, [data-theme=light] .go { background: linear-gradient(#1d5a36, #0f3a20); color: #fff; box-shadow: inset 0 1px 0 #ffffff40, 0 18px 34px -16px #0f3a20b3; }
+[data-theme=light] .pills > :first-child .pill:hover, [data-theme=light] .pill.first:hover, [data-theme=light] .go:hover { background: #1d5a36; }
 [data-theme=light] .strip-item { color: #234a33; } [data-theme=light] .strip-item i { background: var(--green); }
 
 /* Cards, tiles, photos */
@@ -66,6 +66,12 @@
 [data-theme=light] .mail, [data-theme=light] .social > * { color: #2b5a3d; } [data-theme=light] :is(.mail, .social a):hover { color: #0c2a17; }
 [data-theme=light] .path li:not(:last-child)::after { background: #b9d3bd; } [data-theme=light] .path li::before { background: var(--green); }
 [data-theme=light] .search { background: #fff; box-shadow: 0 0 0 1px #1f5c3a26; } [data-theme=light] .search:focus-within { outline-color: var(--green); } [data-theme=light] .search input::placeholder { color: #5f7a68; }
+
+[data-theme=light] :is(.win-shot, .big-shot) { filter: none; } [data-theme=light] .win-shot { border-color: #1f5c3a1a; } [data-theme=light] .win-body .my-part { border-color: #1f5c3a1f; } [data-theme=light] .big-shot { box-shadow: 0 0 0 1px #1f5c3a14; }
+[data-theme=light] .home { color: #14401f; }
+/* The court belongs to a hobby: this line says so */
+[data-theme=light] .court-note { display: inline-flex; align-items: center; gap: 8px; position: absolute; left: 50%; bottom: 14px; translate: -50% 0; min-height: 44px; padding: 0 18px; border-radius: 22px; background: #ffffffd9; color: #14401f; font-size: 14px; font-weight: 550; white-space: nowrap; box-shadow: 0 10px 24px -14px #0f3a2099; }
+[data-theme=light] .court-note:hover { background: #fff; }
 
 /* Step lab */
 [data-theme=light] .choice button { background: #e6f1e5; } [data-theme=light] .choice button:hover { background: #d7e9d7; }

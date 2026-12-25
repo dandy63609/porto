@@ -20,6 +20,8 @@ export const upload = async (canvas, name, clear = false) => {
   return (await call(`/image?name=${encodeURIComponent(name)}`, { method: 'POST', body: blob })).file;
 };
 
+export const uploadPdf = async file => (await call(`/image?name=${encodeURIComponent(file.name.replace(/\.pdf$/i, ''))}`, { method: 'POST', body: file })).file;
+
 // Any photo or the first page of a PDF, drawn on a canvas no wider than `max`.
 export async function readImage(file, max = 1200, clear = false) {
   const canvas = document.createElement('canvas');

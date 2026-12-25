@@ -4,7 +4,7 @@ import { LuLanguages, LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { About, Activities, Home, Projects, Stradio } from './pages.jsx';
 import Certificates from './Certificates.jsx';
-import { Lights, Social } from './parts.jsx';
+import { Social } from './parts.jsx';
 import Backdrop from './Backdrop.jsx';
 import { Theme, startTheme } from './theme.js';
 import { links, text } from './content.js';
@@ -56,8 +56,8 @@ export default function App() {
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
   const first = t.scenarios[part] ? part : 'swing';
-  const view = page === 'about' ? <About t={t} /> : page === 'projects' ? <Projects t={t} />
-    : page === 'stradio' ? <Stradio t={t} first={first} /> : page === 'activities' ? <Activities t={t} part={part} />
+  const view = page === 'about' ? <About t={t} part={part} /> : page === 'projects' ? <Projects t={t} />
+    : page === 'stradio' ? <Stradio t={t} first={first} part={part} /> : page === 'activities' ? <Activities t={t} part={part} />
     : page === 'certificates' ? <Certificates t={t} lang={lang} /> : <Home t={t} />;
 
   const home = !['about', 'projects', 'stradio', 'activities', 'certificates'].includes(page);
@@ -68,7 +68,7 @@ export default function App() {
     {theme === 'light' && <Backdrop home={home} />}
     <div className={`window${home ? '' : ' on-inner'}`}>
       <header>
-        <a className="home" href="#home" aria-label={t.home}><Lights /></a>
+        <a className="home" href="#home">Dandy Adya Deswara</a>
         <nav className={menu ? 'open' : ''}>
           {Object.entries(t.nav).map(([id, name]) => <a key={id} href={`#${id}`} aria-current={page === id ? 'page' : undefined}>{name}</a>)}
         </nav>

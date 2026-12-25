@@ -44,7 +44,7 @@ export default function admin() {
     await copyFile(file, at('.admin-backups', `${stamp}.json`));
     await writeFile(`${file}.tmp`, `${JSON.stringify(data, null, 2)}\n`);
     await rename(`${file}.tmp`, file);
-    const used = new Set([data.photo, data.cutout, ...data.activities.flatMap(a => a.photos), ...data.certificates.map(c => c.image)]);
+    const used = new Set([data.photo, data.cutout, data.cv, ...data.projects.map(p => p.image), ...data.activities.flatMap(a => a.photos), ...data.certificates.map(c => c.image)]);
     for (const name of await readdir(at('public/media'))) {
       if (!used.has(name) && !name.startsWith('.')) await rename(at('public/media', name), at('.admin-backups/removed-images', name));
     }
@@ -52,8 +52,8 @@ export default function admin() {
 
   const addImage = async (req, wanted) => {
     const bytes = await body(req, 15 * 1024 * 1024);
-    const kind = bytes[0] === 0xff && bytes[1] === 0xd8 ? 'jpg' : bytes.toString('latin1', 0, 4) === 'RIFF' && bytes.toString('latin1', 8, 12) === 'WEBP' ? 'webp' : '';
-    if (!kind) throw new Error('That image could not be read.');
+    const kind = bytes[0] === 0xff && bytes[1] === 0xd8 ? 'jpg' : bytes.toString('latin1', 0, 4) === 'RIFF' && bytes.toString('latin1', 8, 12) === 'WEBP' ? 'webp' : bytes.toString('latin1', 0, 5) === '%PDF-' ? 'pdf' : '';
+    if (!kind) throw new Error('That file could not be read.');
     const base = wanted.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'image';
     await mkdir(at('public/media'), { recursive: true });
     let name = `${base}.${kind}`;
