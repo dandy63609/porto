@@ -120,9 +120,9 @@ section { padding: 90px var(--side); }
 .win-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; border-bottom: 1px solid #ffffff12; filter: grayscale(1) brightness(.88); transition: filter .35s; }
 .win:hover .win-shot, .win:focus-within .win-shot, .big-shot:hover { filter: none; }
 /* Stradio's three phones. Only transform moves. */
-.phones { position: relative; overflow: hidden; background: linear-gradient(120deg, #d3d3d3, #c4c4c4); filter: none; transition: none; }
-.phones > div { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 4.5%; }
-.phones img { flex: none; width: auto; height: 87%; border-radius: clamp(12px, 1.9vw, 24px); box-shadow: 0 0 0 4px #17171c, 0 22px 34px -16px #1b1b2a80; filter: grayscale(1) brightness(.9); transition: transform .7s cubic-bezier(.23, 1, .32, 1); }
+.phones { position: relative; overflow: hidden; container-type: size; background: linear-gradient(120deg, #d3d3d3, #c4c4c4); filter: none; transition: none; }
+.phones > div { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 4cqw; }
+.phones img { flex: none; width: auto; height: min(87cqh, 58cqw); /* all three always fit, whatever the card's shape */ border-radius: clamp(12px, 1.9vw, 24px); box-shadow: 0 0 0 4px #17171c, 0 22px 34px -16px #1b1b2a80; filter: grayscale(1) brightness(.9); transition: transform .7s cubic-bezier(.23, 1, .32, 1); }
 .phones img:nth-child(2) { z-index: 1; } .phones img:nth-child(3) { transition-delay: 60ms; }
 .phones:not(.seen) img:nth-child(1) { transform: translateX(104%) rotate(-6deg); } .phones:not(.seen) img:nth-child(2) { transform: scale(.96); } .phones:not(.seen) img:nth-child(3) { transform: translateX(-104%) rotate(6deg); }
 .win:hover .phones { background: linear-gradient(120deg, #f3ece6, #e9e4ee); } .win:hover .phones img { filter: none; }
@@ -312,6 +312,8 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 4px; p
 @media (max-width: 860px) {
   .hobbies { grid-template-columns: 1fr 1fr; } .hobby:last-child:nth-child(even) { grid-column: span 2; }
   .wins { grid-template-columns: 1fr 1fr; }
+  .wins .wide { display: flex; } .wide .win-shot { height: auto; } .wide .go { margin-top: 10px; }
+  header { grid-template-columns: auto 1fr auto; } nav { justify-self: center; gap: 0; } nav a { padding-inline: clamp(6px, 1.4vw, 12px); }
   .tiles { grid-template-columns: 1fr 1fr; }
   .act { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: 1fr 1fr; } .facts div:nth-child(n) { border-left: 0; } .facts div:nth-child(even) { border-left: 1px solid var(--line); } .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -321,9 +323,10 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 4px; p
   .hobbies { grid-auto-rows: 164px; gap: 10px; } .hobby { padding: 14px 16px; } .hobby.tennis { grid-row: span 3; }
   section { padding-block: 64px; }
   header { padding: 0 10px; }
-  .tools .burger { display: grid; } .home { padding-inline: 4px; font-size: 15px; }
+  .tools { margin-left: auto; } nav { justify-self: stretch; } .tools .burger { display: grid; } .home { padding-inline: 4px; font-size: 15px; }
   .tools .sky { width: 62px; margin-right: 2px; } .sky-knob { top: 4px; width: 36px; height: 36px; } .sky[aria-checked=true] .sky-knob { transform: translateX(26px); } .tools button:not(.sky, .burger) { width: 40px; }
   nav { position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px; font-size: 16px; visibility: hidden; opacity: 0; translate: 0 -8px; transition: opacity .2s, translate .2s, visibility .2s; }
+  nav a { padding-inline: 12px; }
   nav.open { visibility: visible; opacity: 1; translate: 0 0; }
   .hero { grid-template-columns: 96px minmax(0, 1fr); align-items: start; padding: 28px var(--side) 32px; gap: 28px 18px; }
   .hero .portrait { order: -1; }
@@ -337,6 +340,7 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 4px; p
   .weeks span:nth-last-child(n+27) { display: none; }
   .pill { padding: 0 20px; } .dock-space { height: 78px; }
 }
+@media (max-width: 380px) { header { margin: 0 6px; grid-template-columns: 1fr 0 auto; } .home { padding-inline: 2px; font-size: 14.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; } }
 @media (max-width: 480px) { .name { font-size: 30px; } .bio-head { align-items: flex-start; gap: 18px; } }
 @media (max-width: 680px) {
   header::before, nav.open::before { -webkit-backdrop-filter: blur(12px) brightness(.55); backdrop-filter: blur(12px) brightness(.55); }
